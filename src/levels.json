@@ -2437,8 +2437,8 @@
    "meter": true
   },
   "par": {
-   "length": 19.75,
-   "elbows": 11,
+   "length": 20.5,
+   "elbows": 12,
    "exposed": 0
   },
   "conceal": [
@@ -3216,7 +3216,7 @@
    "meter": true
   },
   "par": {
-   "length": 29.75,
+   "length": 29.25,
    "elbows": 12,
    "exposed": 0
   },
@@ -4659,7 +4659,7 @@
    "meter": true
   },
   "par": {
-   "length": 31.25,
+   "length": 30.75,
    "elbows": 17,
    "exposed": 0
   },

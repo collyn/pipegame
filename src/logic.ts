@@ -229,10 +229,21 @@ export class World {
     return false;
   }
 
+  /**
+   * Nobody chases a wall just to come out at a fixture a hand's width away: an exposed pipe may not
+   * dive into a surface within 2 cells (50 cm) of a fixture's wall port. It connects to the fixture
+   * from the room side instead (bracket hub / stub into the wall).
+   */
+  private diveNearPort(a: V3, b: V3) {
+    if (this.concealed(a) || !this.concealed(b)) return false;
+    return this.level.targets.some((t, i) => this.wallTargets[i] && !eq(t.cell, b) && manhattan(t.cell, b) <= 2);
+  }
+
   /** Is the one-cell move from a to b free of obstacles (ignores occupancy)? */
   stepFree(a: V3, b: V3) {
     if (!this.inBounds(b)) return false;
     if (this.targetAt(b) < 0 && !this.supported(b)) return false;
+    if (this.conceal.size && this.diveNearPort(a, b)) return false;
     const wa = toWorld(a);
     const wb = toWorld(b);
     for (let i = 1; i <= 10; i++) {
