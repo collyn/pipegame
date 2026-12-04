@@ -1,0 +1,4581 @@
+[
+ {
+  "id": 1,
+  "name": "Phòng kỹ thuật",
+  "brief": "Nối đường nước từ van tổng trên tường trái tới bồn rửa. Tủ đồ và cửa ra vào đang chắn lối đi.",
+  "size": [
+   6,
+   3,
+   4.5
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    2,
+    14
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     18,
+     2,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "sink"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      0,
+      0,
+      0
+     ],
+     "max": [
+      0.9,
+      2,
+      0.55
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "wall": "N",
+    "box": {
+     "min": [
+      2,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      2.1,
+      0.08
+     ]
+    },
+    "hit": {
+     "min": [
+      2,
+      0,
+      0
+     ],
+     "max": [
+      3,
+      2.1,
+      0.35
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "wall": "W",
+    "box": {
+     "min": [
+      0,
+      0.4,
+      2
+     ],
+     "max": [
+      0.22,
+      1.4,
+      2.8
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    2,
+    2.25
+   ],
+   [
+    4.5,
+    2.25
+   ]
+  ],
+  "budget": {
+   "length": 13,
+   "elbows": 7
+  },
+  "pressure": {
+   "start": 3,
+   "min": 1.5
+  },
+  "par": {
+   "length": 11,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 2,
+  "name": "Hành lang tầng hầm",
+  "brief": "Đường cấp nằm sát trần. Đi ống men theo tường, luồn dưới dầm bê tông và tránh cửa sổ, cửa thoát hiểm.",
+  "size": [
+   9,
+   3,
+   3
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    10,
+    6
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     32,
+     3,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "tap"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      3,
+      2.55,
+      0
+     ],
+     "max": [
+      3.4,
+      3,
+      3
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      6.6,
+      2.55,
+      0
+     ],
+     "max": [
+      7,
+      3,
+      3
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "wall": "N",
+    "box": {
+     "min": [
+      1,
+      0.9,
+      0
+     ],
+     "max": [
+      4.5,
+      2.3,
+      0.1
+     ]
+    },
+    "hit": {
+     "min": [
+      1,
+      0.9,
+      0
+     ],
+     "max": [
+      4.5,
+      2.3,
+      0.3
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "wall": "N",
+    "box": {
+     "min": [
+      5.4,
+      0,
+      0
+     ],
+     "max": [
+      6.4,
+      2.1,
+      0.08
+     ]
+    },
+    "hit": {
+     "min": [
+      5.4,
+      0,
+      0
+     ],
+     "max": [
+      6.4,
+      2.1,
+      0.35
+     ]
+    }
+   },
+   {
+    "kind": "hosebox",
+    "wall": "S",
+    "box": {
+     "min": [
+      2,
+      0.8,
+      2.75
+     ],
+     "max": [
+      2.8,
+      1.6,
+      3
+     ]
+    }
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      8.55,
+      0,
+      1.3
+     ],
+     "max": [
+      9,
+      3,
+      1.7
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.8,
+    1.5
+   ],
+   [
+    5,
+    1.5
+   ],
+   [
+    8,
+    1.5
+   ]
+  ],
+  "budget": {
+   "length": 13,
+   "elbows": 6
+  },
+  "pressure": {
+   "start": 3,
+   "min": 1.5
+  },
+  "par": {
+   "length": 10.75,
+   "elbows": 4
+  }
+ },
+ {
+  "id": 3,
+  "name": "Phòng giặt",
+  "brief": "Áp lực nước yếu! Mỗi mét ống, mỗi co nối và mỗi mét leo cao đều làm tụt áp. Tìm đường ngắn nhất tới vòi máy giặt.",
+  "size": [
+   5,
+   2.75,
+   4
+  ],
+  "inlet": {
+   "cell": [
+    3,
+    2,
+    16
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     16,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "washer"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      3.6,
+      0,
+      0.05
+     ],
+     "max": [
+      4.4,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      2.6,
+      0,
+      0.05
+     ],
+     "max": [
+      3.4,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "wall": "W",
+    "box": {
+     "min": [
+      0,
+      1.2,
+      1.5
+     ],
+     "max": [
+      0.5,
+      2.2,
+      2.3
+     ]
+    }
+   },
+   {
+    "kind": "shelf",
+    "wall": "E",
+    "box": {
+     "min": [
+      4.65,
+      1.4,
+      2.6
+     ],
+     "max": [
+      5,
+      2,
+      3.8
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "wall": "E",
+    "box": {
+     "min": [
+      4.92,
+      0,
+      1.2
+     ],
+     "max": [
+      5,
+      2.1,
+      2.2
+     ]
+    },
+    "hit": {
+     "min": [
+      4.65,
+      0,
+      1.2
+     ],
+     "max": [
+      5,
+      2.1,
+      2.2
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    2.5,
+    2
+   ]
+  ],
+  "budget": {
+   "length": 10,
+   "elbows": 6
+  },
+  "pressure": {
+   "start": 2.6,
+   "min": 1.4
+  },
+  "par": {
+   "length": 8.25,
+   "elbows": 5
+  }
+ },
+ {
+  "id": 4,
+  "name": "Thoát nước lavabo",
+  "mode": "drain",
+  "brief": "Ống thoát chảy nhờ trọng lực: không được đi lên, và mỗi đoạn ngang dài tối đa 2 m thì phải hạ xuống. Dẫn nước thải từ lavabo vào ống đứng.",
+  "size": [
+   4.5,
+   2.75,
+   3
+  ],
+  "inlet": {
+   "cell": [
+    4,
+    4,
+    1
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     17,
+     1,
+     6
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "stack",
+    "label": "Ống đứng"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      4.05,
+      0,
+      0
+     ],
+     "max": [
+      4.5,
+      0.45,
+      0.9
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "wall": "W",
+    "box": {
+     "min": [
+      0,
+      0.9,
+      1
+     ],
+     "max": [
+      0.2,
+      1.6,
+      1.6
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    2.25,
+    1.5
+   ]
+  ],
+  "budget": {
+   "length": 6,
+   "elbows": 7
+  },
+  "pressure": {
+   "start": 3,
+   "min": 0
+  },
+  "par": {
+   "length": 4.75,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 5,
+  "name": "Nhà vệ sinh chung",
+  "brief": "Một đầu nước cấp cho ba thiết bị. Nhấp vào giữa một đoạn ống để chèn chạc T rồi kéo nhánh mới ra. Mỗi chạc làm tụt thêm áp lực ở nhánh rẽ.",
+  "size": [
+   6,
+   2.75,
+   4
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    2,
+    8
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     8,
+     2,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   },
+   {
+    "cell": [
+     24,
+     4,
+     10
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   },
+   {
+    "cell": [
+     16,
+     3,
+     16
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "mirror",
+    "wall": "N",
+    "box": {
+     "min": [
+      1.65,
+      1.25,
+      0
+     ],
+     "max": [
+      2.35,
+      1.95,
+      0.03
+     ]
+    }
+   },
+   {
+    "kind": "toilet",
+    "box": {
+     "min": [
+      3.6,
+      0,
+      0
+     ],
+     "max": [
+      4.1,
+      0.8,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "wall": "S",
+    "box": {
+     "min": [
+      1,
+      0,
+      3.92
+     ],
+     "max": [
+      2,
+      2.1,
+      4
+     ]
+    },
+    "hit": {
+     "min": [
+      1,
+      0,
+      3.65
+     ],
+     "max": [
+      2,
+      2.1,
+      4
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "wall": "W",
+    "box": {
+     "min": [
+      0,
+      1.3,
+      0.6
+     ],
+     "max": [
+      0.2,
+      1.9,
+      1.2
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.8,
+    2
+   ],
+   [
+    4.4,
+    2
+   ]
+  ],
+  "budget": {
+   "length": 21,
+   "elbows": 11
+  },
+  "pressure": {
+   "start": 3,
+   "min": 1.2
+  },
+  "par": {
+   "length": 17.25,
+   "elbows": 9
+  }
+ },
+ {
+  "id": 6,
+  "name": "Phòng tắm gia đình",
+  "brief": "Cấp nước cho 1 thiết bị.",
+  "size": [
+   5.75,
+   3,
+   4
+  ],
+  "inlet": {
+   "cell": [
+    19,
+    2,
+    16
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     6,
+     3,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "hosebox",
+    "box": {
+     "min": [
+      3.5,
+      0.8,
+      0
+     ],
+     "max": [
+      4.3,
+      1.6,
+      0.25
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      5.35,
+      0,
+      2
+     ],
+     "max": [
+      5.75,
+      3,
+      2.4000000000000004
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.44,
+    2
+   ],
+   [
+    4.31,
+    2
+   ]
+  ],
+  "budget": {
+   "length": 13.5,
+   "elbows": 8
+  },
+  "pressure": {
+   "start": 3.29,
+   "min": 1.5
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 0,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": false,
+   "meter": false
+  },
+  "par": {
+   "length": 9.5,
+   "elbows": 5
+  }
+ },
+ {
+  "id": 7,
+  "name": "Bếp nhà hàng",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "size": [
+   6.25,
+   3,
+   3.75
+  ],
+  "inlet": {
+   "cell": [
+    15,
+    2,
+    15
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     17,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      3.85,
+      0,
+      0.05
+     ],
+     "max": [
+      4.65,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      5.7,
+      0,
+      2.25
+     ],
+     "max": [
+      6.25,
+      1.8858310747426004,
+      3.2536990084452553
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      0,
+      2.55,
+      1.5
+     ],
+     "max": [
+      6.25,
+      3,
+      1.9
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.56,
+    1.88
+   ],
+   [
+    4.69,
+    1.88
+   ]
+  ],
+  "budget": {
+   "length": 13.5,
+   "elbows": 9
+  },
+  "pressure": {
+   "start": 3.15,
+   "min": 1.2
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 2,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": false
+  },
+  "par": {
+   "length": 9.75,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 8,
+  "name": "Khu giặt là",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "size": [
+   5.25,
+   3,
+   3.75
+  ],
+  "inlet": {
+   "cell": [
+    5,
+    2,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     21,
+     4,
+     10
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      2,
+      2.55,
+      0
+     ],
+     "max": [
+      2.4,
+      3,
+      3.75
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      3.75,
+      2.55,
+      0
+     ],
+     "max": [
+      4.15,
+      3,
+      3.75
+     ]
+    }
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      4.7,
+      0,
+      0.4999999999999999
+     ],
+     "max": [
+      5.25,
+      2.0723309407476336,
+      1.7175342759117482
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.31,
+    1.88
+   ],
+   [
+    3.94,
+    1.88
+   ]
+  ],
+  "budget": {
+   "length": 12.5,
+   "elbows": 9
+  },
+  "pressure": {
+   "start": 3.17,
+   "min": 1.3
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 2,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": false
+  },
+  "par": {
+   "length": 9,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 9,
+  "name": "Vệ sinh văn phòng",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "size": [
+   5.5,
+   3,
+   4.25
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    2,
+    12
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     22,
+     4,
+     10
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      4.8,
+      0,
+      2.1
+     ],
+     "max": [
+      5.45,
+      0.85,
+      2.9
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      3.75,
+      1,
+      4.03
+     ],
+     "max": [
+      4.517075182078406,
+      1.932817894872278,
+      4.25
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      2,
+      0,
+      3.7
+     ],
+     "max": [
+      3.2392695588758214,
+      1.9574579308507964,
+      4.25
+     ]
+    }
+   },
+   {
+    "kind": "duct",
+    "box": {
+     "min": [
+      1.25,
+      2.45,
+      3.65
+     ],
+     "max": [
+      5.0067295166663826,
+      2.9,
+      4.25
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.38,
+    2.13
+   ],
+   [
+    4.13,
+    2.13
+   ]
+  ],
+  "budget": {
+   "length": 13,
+   "elbows": 8
+  },
+  "pressure": {
+   "start": 3.07,
+   "min": 1.3
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 2,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": false
+  },
+  "par": {
+   "length": 9.5,
+   "elbows": 5
+  }
+ },
+ {
+  "id": 10,
+  "name": "Thoát nước bếp",
+  "brief": "Dẫn nước thải từ lavabo tới ống đứng. Không được đi lên; mỗi 2 m ngang phải hạ ống xuống.",
+  "mode": "drain",
+  "size": [
+   4.75,
+   2.75,
+   3.5
+  ],
+  "inlet": {
+   "cell": [
+    14,
+    4,
+    13
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "facing": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     16,
+     1,
+     1
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "stack",
+    "label": "Ống đứng"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      2.75,
+      0,
+      0
+     ],
+     "max": [
+      3.1500000000000004,
+      2.75,
+      0.4
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      4.25,
+      1.2089573109988123,
+      2.25
+     ],
+     "max": [
+      4.75,
+      2.2089573109988123,
+      3.05
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      1.5,
+      1.2761586451437323,
+      0
+     ],
+     "max": [
+      2.3,
+      2.2761586451437323,
+      0.5
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      0.49999999999999994
+     ],
+     "max": [
+      0.4,
+      2.75,
+      0.8999999999999999
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.19,
+    1.75
+   ],
+   [
+    3.56,
+    1.75
+   ]
+  ],
+  "budget": {
+   "length": 6.5,
+   "elbows": 9
+  },
+  "pressure": {
+   "start": 3,
+   "min": 0
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 0,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": false,
+   "meter": false
+  },
+  "par": {
+   "length": 4.75,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 11,
+  "name": "Phòng thay đồ",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "size": [
+   6.75,
+   2.75,
+   4
+  ],
+  "inlet": {
+   "cell": [
+    7,
+    2,
+    16
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     16,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   },
+   {
+    "cell": [
+     27,
+     2,
+     7
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      5,
+      0,
+      0
+     ],
+     "max": [
+      5.800000000000001,
+      0.85,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      2.25,
+      0,
+      3.45
+     ],
+     "max": [
+      3.468348417151719,
+      1.9230588785139844,
+      4
+     ]
+    }
+   },
+   {
+    "kind": "duct",
+    "box": {
+     "min": [
+      0,
+      2.2,
+      0.5
+     ],
+     "max": [
+      0.6,
+      2.65,
+      3.1610228227917103
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      0.75,
+      1,
+      0
+     ],
+     "max": [
+      3.5,
+      2.050888393353671,
+      0.1
+     ]
+    },
+    "hit": {
+     "min": [
+      0.75,
+      1,
+      0
+     ],
+     "max": [
+      3.5,
+      2.050888393353671,
+      0.3
+     ]
+    },
+    "wall": "N"
+   }
+  ],
+  "lights": [
+   [
+    1.13,
+    2
+   ],
+   [
+    3.38,
+    2
+   ],
+   [
+    5.63,
+    2
+   ]
+  ],
+  "budget": {
+   "length": 18.5,
+   "elbows": 13
+  },
+  "pressure": {
+   "start": 3.86,
+   "min": 1.4
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": false
+  },
+  "par": {
+   "length": 14,
+   "elbows": 10
+  }
+ },
+ {
+  "id": 12,
+  "name": "Tầng hầm khách sạn",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "size": [
+   6.25,
+   3,
+   4.75
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    10,
+    11
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     12,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   },
+   {
+    "cell": [
+     25,
+     2,
+     14
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      2.6,
+      0,
+      0.05
+     ],
+     "max": [
+      3.4,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "shelf",
+    "box": {
+     "min": [
+      2,
+      1.2759910630993545,
+      4.4
+     ],
+     "max": [
+      3.7546852326020597,
+      1.8759910630993546,
+      4.75
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      0,
+      2.55,
+      1.5
+     ],
+     "max": [
+      6.25,
+      3,
+      1.9
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      3.75,
+      1.1,
+      0
+     ],
+     "max": [
+      5.5,
+      2.1906952709890906,
+      0.1
+     ]
+    },
+    "hit": {
+     "min": [
+      3.75,
+      1.1,
+      0
+     ],
+     "max": [
+      5.5,
+      2.1906952709890906,
+      0.3
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "shelf",
+    "box": {
+     "min": [
+      4,
+      1.3977014263160528,
+      4.4
+     ],
+     "max": [
+      5.280593209154905,
+      1.9977014263160529,
+      4.75
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.56,
+    2.38
+   ],
+   [
+    4.69,
+    2.38
+   ]
+  ],
+  "budget": {
+   "length": 18,
+   "elbows": 11
+  },
+  "pressure": {
+   "start": 3.64,
+   "min": 1.4
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 14.25,
+   "elbows": 9
+  }
+ },
+ {
+  "id": 13,
+  "name": "Phòng máy bơm",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "size": [
+   7,
+   3,
+   4.25
+  ],
+  "inlet": {
+   "cell": [
+    19,
+    2,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     20,
+     2,
+     17
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 1"
+   },
+   {
+    "cell": [
+     0,
+     2,
+     6
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 2"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      0,
+      0,
+      2.5
+     ],
+     "max": [
+      0.08,
+      2.1,
+      3.5
+     ]
+    },
+    "hit": {
+     "min": [
+      0,
+      0,
+      2.5
+     ],
+     "max": [
+      0.35,
+      2.1,
+      3.5
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      2.25,
+      0,
+      0
+     ],
+     "max": [
+      3.25,
+      2.1,
+      0.08
+     ]
+    },
+    "hit": {
+     "min": [
+      2.25,
+      0,
+      0
+     ],
+     "max": [
+      3.25,
+      2.1,
+      0.35
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      1.75,
+      1.2818079043179749,
+      3.75
+     ],
+     "max": [
+      2.55,
+      2.281807904317975,
+      4.25
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      2
+     ],
+     "max": [
+      0.4,
+      3,
+      2.4000000000000004
+     ]
+    }
+   },
+   {
+    "kind": "shelf",
+    "box": {
+     "min": [
+      0,
+      1.3413856997620315,
+      0.25
+     ],
+     "max": [
+      0.35,
+      1.9413856997620313,
+      1.7984821368008852
+     ]
+    },
+    "wall": "W"
+   }
+  ],
+  "lights": [
+   [
+    1.17,
+    2.13
+   ],
+   [
+    3.5,
+    2.13
+   ],
+   [
+    5.83,
+    2.13
+   ]
+  ],
+  "budget": {
+   "length": 22.25,
+   "elbows": 12
+  },
+  "pressure": {
+   "start": 3.18,
+   "min": 1.2
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 17.25,
+   "elbows": 9
+  }
+ },
+ {
+  "id": 14,
+  "name": "Dãy nhà trọ",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   7,
+   3.25,
+   4.5
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    2,
+    10
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     28,
+     2,
+     5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 1"
+   },
+   {
+    "cell": [
+     19,
+     2,
+     18
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 2"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      5.25,
+      0,
+      3.95
+     ],
+     "max": [
+      6.430536977318116,
+      1.9061926785623655,
+      4.5
+     ]
+    }
+   },
+   {
+    "kind": "duct",
+    "box": {
+     "min": [
+      0.5,
+      2.7,
+      0
+     ],
+     "max": [
+      5.466431639390066,
+      3.15,
+      0.6
+     ]
+    }
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      6.6,
+      0,
+      0.25
+     ],
+     "max": [
+      7,
+      3.25,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      6.78,
+      1,
+      3.25
+     ],
+     "max": [
+      7,
+      1.7655678848735987,
+      4.032084062159993
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      0.5,
+      0,
+      4.42
+     ],
+     "max": [
+      1.5,
+      2.1,
+      4.5
+     ]
+    },
+    "hit": {
+     "min": [
+      0.5,
+      0,
+      4.15
+     ],
+     "max": [
+      1.5,
+      2.1,
+      4.5
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.17,
+    2.25
+   ],
+   [
+    3.5,
+    2.25
+   ],
+   [
+    5.83,
+    2.25
+   ]
+  ],
+  "budget": {
+   "length": 21.25,
+   "elbows": 11
+  },
+  "pressure": {
+   "start": 2.42,
+   "min": 1.3
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 17.75,
+   "elbows": 9
+  }
+ },
+ {
+  "id": 15,
+  "name": "Thoát nước tầng hầm",
+  "brief": "Dẫn nước thải từ lavabo tới ống đứng. Không được đi lên; mỗi 2 m ngang phải hạ ống xuống.",
+  "mode": "drain",
+  "size": [
+   4.25,
+   2.75,
+   4.25
+  ],
+  "inlet": {
+   "cell": [
+    12,
+    4,
+    1
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "facing": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     1,
+     1,
+     12
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "stack",
+    "label": "Ống đứng"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      3.75,
+      1.2673938712105155,
+      2
+     ],
+     "max": [
+      4.25,
+      2.2673938712105155,
+      2.8
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      1.25,
+      1.2371180010493845,
+      3.75
+     ],
+     "max": [
+      2.05,
+      2.2371180010493843,
+      4.25
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      2.5,
+      0,
+      3.85
+     ],
+     "max": [
+      2.9000000000000004,
+      2.75,
+      4.25
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      0.5,
+      1.3073199674952773,
+      0
+     ],
+     "max": [
+      1.3,
+      2.3073199674952773,
+      0.5
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      3,
+      0,
+      3.85
+     ],
+     "max": [
+      3.4000000000000004,
+      2.75,
+      4.25
+     ]
+    }
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      3.5,
+      0,
+      3.85
+     ],
+     "max": [
+      3.9000000000000004,
+      2.75,
+      4.25
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.06,
+    2.13
+   ],
+   [
+    3.19,
+    2.13
+   ]
+  ],
+  "budget": {
+   "length": 7.25,
+   "elbows": 8
+  },
+  "pressure": {
+   "start": 3,
+   "min": 0
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 0,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": false,
+   "meter": false
+  },
+  "par": {
+   "length": 5.75,
+   "elbows": 6
+  }
+ },
+ {
+  "id": 16,
+  "name": "Phòng rửa bệnh viện",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   7.75,
+   3,
+   4.75
+  ],
+  "inlet": {
+   "cell": [
+    24,
+    2,
+    19
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     0,
+     3,
+     12
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả"
+   },
+   {
+    "cell": [
+     5,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   },
+   {
+    "cell": [
+     13,
+     2,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "hosebox",
+    "box": {
+     "min": [
+      1.25,
+      0.8,
+      4.5
+     ],
+     "max": [
+      2.05,
+      1.6,
+      4.75
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      7.2,
+      0,
+      2
+     ],
+     "max": [
+      7.75,
+      2.036508074356243,
+      3.1025767976650966
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      5.75,
+      1.25,
+      4.53
+     ],
+     "max": [
+      6.298422920005397,
+      1.9910391946323216,
+      4.75
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      5.5,
+      0,
+      0
+     ],
+     "max": [
+      6.334980962984265,
+      2.049466286203824,
+      0.55
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      0,
+      0,
+      3.5
+     ],
+     "max": [
+      0.65,
+      0.85,
+      4.3
+     ]
+    }
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      1.25
+     ],
+     "max": [
+      0.4,
+      3,
+      1.65
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.29,
+    2.38
+   ],
+   [
+    3.88,
+    2.38
+   ],
+   [
+    6.46,
+    2.38
+   ]
+  ],
+  "budget": {
+   "length": 23.5,
+   "elbows": 15
+  },
+  "pressure": {
+   "start": 2.6,
+   "min": 1
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 4,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 19,
+   "elbows": 13
+  }
+ },
+ {
+  "id": 17,
+  "name": "Nhà xưởng may",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   8.25,
+   2.75,
+   5
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    9,
+    16
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     33,
+     4,
+     16
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   },
+   {
+    "cell": [
+     33,
+     4,
+     9
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   },
+   {
+    "cell": [
+     4,
+     2,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      7.55,
+      0,
+      3.6
+     ],
+     "max": [
+      8.2,
+      0.85,
+      4.4
+     ]
+    }
+   },
+   {
+    "kind": "duct",
+    "box": {
+     "min": [
+      0,
+      2.2,
+      0.5
+     ],
+     "max": [
+      0.6,
+      2.65,
+      3.0316577898338437
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      5.75,
+      0,
+      0
+     ],
+     "max": [
+      6.550000000000001,
+      0.85,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      4.5,
+      1,
+      4.9
+     ],
+     "max": [
+      6,
+      2.2297216588631272,
+      5
+     ]
+    },
+    "hit": {
+     "min": [
+      4.5,
+      1,
+      4.7
+     ],
+     "max": [
+      6,
+      2.2297216588631272,
+      5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      0,
+      0,
+      2.25
+     ],
+     "max": [
+      0.55,
+      1.9968865645816551,
+      3.421713435044512
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      4.25,
+      0,
+      0
+     ],
+     "max": [
+      5.25,
+      2.1,
+      0.08
+     ]
+    },
+    "hit": {
+     "min": [
+      4.25,
+      0,
+      0
+     ],
+     "max": [
+      5.25,
+      2.1,
+      0.35
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      0.75,
+      0.9,
+      4.9
+     ],
+     "max": [
+      2.75,
+      2.0932249444536866,
+      5
+     ]
+    },
+    "hit": {
+     "min": [
+      0.75,
+      0.9,
+      4.7
+     ],
+     "max": [
+      2.75,
+      2.0932249444536866,
+      5
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.38,
+    2.5
+   ],
+   [
+    4.13,
+    2.5
+   ],
+   [
+    6.88,
+    2.5
+   ]
+  ],
+  "budget": {
+   "length": 23.75,
+   "elbows": 17
+  },
+  "pressure": {
+   "start": 2.33,
+   "min": 1.1
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 19.5,
+   "elbows": 15
+  }
+ },
+ {
+  "id": 18,
+  "name": "Khu vệ sinh trường học",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "size": [
+   7.25,
+   3,
+   5.75
+  ],
+  "inlet": {
+   "cell": [
+    15,
+    2,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     18,
+     4,
+     23
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   },
+   {
+    "cell": [
+     0,
+     3,
+     6
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả"
+   },
+   {
+    "cell": [
+     29,
+     4,
+     4
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      4.1,
+      0,
+      5.05
+     ],
+     "max": [
+      4.9,
+      0.85,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      5.75,
+      2.55,
+      0
+     ],
+     "max": [
+      6.15,
+      3,
+      5.75
+     ]
+    }
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      3,
+      0,
+      5.2
+     ],
+     "max": [
+      3.8079739375505595,
+      2.058482003957033,
+      5.75
+     ]
+    }
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      3
+     ],
+     "max": [
+      0.4,
+      3,
+      3.4000000000000004
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      0,
+      0,
+      3.7500000000000004
+     ],
+     "max": [
+      0.65,
+      0.85,
+      4.550000000000001
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      1.75,
+      2.55,
+      0
+     ],
+     "max": [
+      2.15,
+      3,
+      5.75
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      1.25,
+      0,
+      0
+     ],
+     "max": [
+      2.05,
+      0.85,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "hosebox",
+    "box": {
+     "min": [
+      2.5,
+      0.8,
+      0
+     ],
+     "max": [
+      3.3,
+      1.6,
+      0.25
+     ]
+    },
+    "wall": "N"
+   }
+  ],
+  "lights": [
+   [
+    1.21,
+    1.44
+   ],
+   [
+    1.21,
+    4.31
+   ],
+   [
+    3.63,
+    1.44
+   ],
+   [
+    3.63,
+    4.31
+   ],
+   [
+    6.04,
+    1.44
+   ],
+   [
+    6.04,
+    4.31
+   ]
+  ],
+  "budget": {
+   "length": 22.25,
+   "elbows": 18
+  },
+  "pressure": {
+   "start": 3.57,
+   "min": 1.5
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 18.5,
+   "elbows": 16
+  }
+ },
+ {
+  "id": 19,
+  "name": "Phòng thí nghiệm",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   9,
+   3,
+   5.25
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    2,
+    7
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     6,
+     4,
+     21
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt 1"
+   },
+   {
+    "cell": [
+     9,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt 2"
+   },
+   {
+    "cell": [
+     14,
+     2,
+     21
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      1.1,
+      0,
+      4.55
+     ],
+     "max": [
+      1.9,
+      0.85,
+      5.2
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      1.85,
+      0,
+      0.05
+     ],
+     "max": [
+      2.65,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      0,
+      2.55,
+      3
+     ],
+     "max": [
+      9,
+      3,
+      3.4
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      5.25,
+      1,
+      0
+     ],
+     "max": [
+      8.25,
+      2.3380537142045794,
+      0.1
+     ]
+    },
+    "hit": {
+     "min": [
+      5.25,
+      1,
+      0
+     ],
+     "max": [
+      8.25,
+      2.3380537142045794,
+      0.3
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      2.5
+     ],
+     "max": [
+      0.4,
+      3,
+      2.9000000000000004
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      4.75,
+      1,
+      5.03
+     ],
+     "max": [
+      5.294463058956898,
+      1.8605210470966995,
+      5.25
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      6.25,
+      0,
+      4.6
+     ],
+     "max": [
+      7.050000000000001,
+      0.85,
+      5.25
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      0,
+      0.9,
+      3
+     ],
+     "max": [
+      0.1,
+      1.9198557175695896,
+      4.5
+     ]
+    },
+    "hit": {
+     "min": [
+      0,
+      0.9,
+      3
+     ],
+     "max": [
+      0.3,
+      1.9198557175695896,
+      4.5
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      5.5,
+      0,
+      4.85
+     ],
+     "max": [
+      5.9,
+      3,
+      5.25
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.5,
+    1.31
+   ],
+   [
+    1.5,
+    3.94
+   ],
+   [
+    4.5,
+    1.31
+   ],
+   [
+    4.5,
+    3.94
+   ],
+   [
+    7.5,
+    1.31
+   ],
+   [
+    7.5,
+    3.94
+   ]
+  ],
+  "budget": {
+   "length": 32.25,
+   "elbows": 15
+  },
+  "pressure": {
+   "start": 3.33,
+   "min": 1.2
+  },
+  "parts": {
+   "tee": 2,
+   "valve": 3,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 27.5,
+   "elbows": 13
+  }
+ },
+ {
+  "id": 20,
+  "name": "Thoát nước phòng giặt",
+  "brief": "Dẫn nước thải từ lavabo tới ống đứng. Không được đi lên; mỗi 2 m ngang phải hạ ống xuống.",
+  "mode": "drain",
+  "size": [
+   4.25,
+   3,
+   3.25
+  ],
+  "inlet": {
+   "cell": [
+    1,
+    4,
+    5
+   ],
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "facing": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     16,
+     1,
+     7
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "stack",
+    "label": "Ống đứng"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      3.75,
+      1.3259452132042497,
+      0.5
+     ],
+     "max": [
+      4.25,
+      2.3259452132042497,
+      1.3
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      1.75,
+      0,
+      2.85
+     ],
+     "max": [
+      2.15,
+      3,
+      3.25
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      0.9999999999999999,
+      1.303414426371455,
+      0
+     ],
+     "max": [
+      1.7999999999999998,
+      2.303414426371455,
+      0.5
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      2.5,
+      0,
+      2.7
+     ],
+     "max": [
+      3.6444107101531698,
+      1.9299924442777412,
+      3.25
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      0.25,
+      0,
+      2.6
+     ],
+     "max": [
+      1.05,
+      0.85,
+      3.25
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      2.25,
+      1.348778422642499,
+      0
+     ],
+     "max": [
+      3.05,
+      2.348778422642499,
+      0.5
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      1.75
+     ],
+     "max": [
+      0.4,
+      3,
+      2.15
+     ]
+    }
+   }
+  ],
+  "lights": [
+   [
+    1.06,
+    1.63
+   ],
+   [
+    3.19,
+    1.63
+   ]
+  ],
+  "budget": {
+   "length": 7.75,
+   "elbows": 8
+  },
+  "pressure": {
+   "start": 3,
+   "min": 0
+  },
+  "parts": {
+   "tee": 0,
+   "valve": 0,
+   "meter": 0,
+   "pump": 0
+  },
+  "require": {
+   "valves": false,
+   "meter": false
+  },
+  "par": {
+   "length": 6.5,
+   "elbows": 7
+  }
+ },
+ {
+  "id": 21,
+  "name": "Bếp ăn công nghiệp",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "size": [
+   8.75,
+   3.25,
+   5.75
+  ],
+  "inlet": {
+   "cell": [
+    35,
+    11,
+    12
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     31,
+     4,
+     23
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   },
+   {
+    "cell": [
+     35,
+     3,
+     5
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả"
+   },
+   {
+    "cell": [
+     0,
+     2,
+     14
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 1"
+   },
+   {
+    "cell": [
+     5,
+     2,
+     23
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 2"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      7.35,
+      0,
+      5.05
+     ],
+     "max": [
+      8.15,
+      0.85,
+      5.7
+     ]
+    }
+   },
+   {
+    "kind": "shelf",
+    "box": {
+     "min": [
+      4.5,
+      1.4633902428438887,
+      0
+     ],
+     "max": [
+      6.059166549704969,
+      2.0633902428438886,
+      0.35
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      8.25,
+      1.299005180923268,
+      4.5
+     ],
+     "max": [
+      8.75,
+      2.299005180923268,
+      5.300000000000001
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      0,
+      2.8,
+      4.25
+     ],
+     "max": [
+      8.75,
+      3.25,
+      4.65
+     ]
+    }
+   },
+   {
+    "kind": "shelf",
+    "box": {
+     "min": [
+      0,
+      1.37392299848143,
+      2
+     ],
+     "max": [
+      0.35,
+      1.97392299848143,
+      3.4446751048788427
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      1
+     ],
+     "max": [
+      0.4,
+      3.25,
+      1.4
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      8.25,
+      1.394155183015391,
+      3.5
+     ],
+     "max": [
+      8.75,
+      2.394155183015391,
+      4.3
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0,
+      0,
+      5
+     ],
+     "max": [
+      0.4,
+      3.25,
+      5.4
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      1,
+      1,
+      5.65
+     ],
+     "max": [
+      2.75,
+      2.1607860477641223,
+      5.75
+     ]
+    },
+    "hit": {
+     "min": [
+      1,
+      1,
+      5.45
+     ],
+     "max": [
+      2.75,
+      2.1607860477641223,
+      5.75
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.46,
+    1.44
+   ],
+   [
+    1.46,
+    4.31
+   ],
+   [
+    4.38,
+    1.44
+   ],
+   [
+    4.38,
+    4.31
+   ],
+   [
+    7.29,
+    1.44
+   ],
+   [
+    7.29,
+    4.31
+   ]
+  ],
+  "budget": {
+   "length": 29.25,
+   "elbows": 17
+  },
+  "pressure": {
+   "start": 4.55,
+   "min": 1.2
+  },
+  "parts": {
+   "tee": 3,
+   "valve": 4,
+   "meter": 1,
+   "pump": 0
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 25.25,
+   "elbows": 16
+  }
+ },
+ {
+  "id": 22,
+  "name": "Spa & xông hơi",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   9.5,
+   2.75,
+   6.5
+  ],
+  "inlet": {
+   "cell": [
+    0,
+    9,
+    16
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     23,
+     2,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 1"
+   },
+   {
+    "cell": [
+     38,
+     3,
+     17
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả 1"
+   },
+   {
+    "cell": [
+     13,
+     2,
+     26
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "sink",
+    "label": "Lavabo 2"
+   },
+   {
+    "cell": [
+     10,
+     3,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "tap",
+    "label": "Vòi xả 2"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      0,
+      1.2215768666006623,
+      1.25
+     ],
+     "max": [
+      0.5,
+      2.221576866600662,
+      2.05
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      1.25,
+      0,
+      0
+     ],
+     "max": [
+      2.05,
+      0.85,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      0.5,
+      0,
+      6.42
+     ],
+     "max": [
+      1.5,
+      2.1,
+      6.5
+     ]
+    },
+    "hit": {
+     "min": [
+      0.5,
+      0,
+      6.15
+     ],
+     "max": [
+      1.5,
+      2.1,
+      6.5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      4.5,
+      0,
+      0
+     ],
+     "max": [
+      5.300000000000001,
+      0.85,
+      0.65
+     ]
+    }
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      0,
+      2.3,
+      3
+     ],
+     "max": [
+      9.5,
+      2.75,
+      3.4
+     ]
+    }
+   },
+   {
+    "kind": "hosebox",
+    "box": {
+     "min": [
+      0,
+      0.8,
+      4.75
+     ],
+     "max": [
+      0.25,
+      1.6,
+      5.550000000000001
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      0,
+      0,
+      3.7500000000000004
+     ],
+     "max": [
+      0.65,
+      0.85,
+      4.550000000000001
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      9.4,
+      0.9,
+      0.75
+     ],
+     "max": [
+      9.5,
+      2.157412072923034,
+      3.75
+     ]
+    },
+    "hit": {
+     "min": [
+      9.2,
+      0.9,
+      0.75
+     ],
+     "max": [
+      9.5,
+      2.157412072923034,
+      3.75
+     ]
+    },
+    "wall": "E"
+   }
+  ],
+  "lights": [
+   [
+    1.19,
+    1.63
+   ],
+   [
+    1.19,
+    4.88
+   ],
+   [
+    3.56,
+    1.63
+   ],
+   [
+    3.56,
+    4.88
+   ],
+   [
+    5.94,
+    1.63
+   ],
+   [
+    5.94,
+    4.88
+   ],
+   [
+    8.31,
+    1.63
+   ],
+   [
+    8.31,
+    4.88
+   ]
+  ],
+  "budget": {
+   "length": 31.5,
+   "elbows": 18
+  },
+  "pressure": {
+   "start": 3.03,
+   "min": 1.5
+  },
+  "parts": {
+   "tee": 3,
+   "valve": 4,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 27.75,
+   "elbows": 17
+  }
+ },
+ {
+  "id": 23,
+  "name": "Trạm rửa xe",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   8,
+   2.75,
+   6.5
+  ],
+  "inlet": {
+   "cell": [
+    22,
+    9,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     32,
+     4,
+     4
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen 1"
+   },
+   {
+    "cell": [
+     0,
+     2,
+     20
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "sink",
+    "label": "Lavabo"
+   },
+   {
+    "cell": [
+     19,
+     4,
+     26
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen 2"
+   },
+   {
+    "cell": [
+     32,
+     4,
+     16
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      7.3,
+      0,
+      3.6
+     ],
+     "max": [
+      7.95,
+      0.85,
+      4.4
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      7.5,
+      1.2459154101554304,
+      1.5
+     ],
+     "max": [
+      8,
+      2.2459154101554306,
+      2.3
+     ]
+    },
+    "wall": "E"
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      2,
+      0,
+      6.42
+     ],
+     "max": [
+      3,
+      2.1,
+      6.5
+     ]
+    },
+    "hit": {
+     "min": [
+      2,
+      0,
+      6.15
+     ],
+     "max": [
+      3,
+      2.1,
+      6.5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      0.25,
+      0,
+      5.95
+     ],
+     "max": [
+      1.3971441111760214,
+      1.8051774583524094,
+      6.5
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      0,
+      1,
+      1.75
+     ],
+     "max": [
+      0.1,
+      2.0059213157743216,
+      3.25
+     ]
+    },
+    "hit": {
+     "min": [
+      0,
+      1,
+      1.75
+     ],
+     "max": [
+      0.3,
+      2.0059213157743216,
+      3.25
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      1.25,
+      2.3,
+      0
+     ],
+     "max": [
+      1.65,
+      2.75,
+      6.5
+     ]
+    }
+   },
+   {
+    "kind": "cabinet",
+    "box": {
+     "min": [
+      3.25,
+      0,
+      0
+     ],
+     "max": [
+      4.4578134754672645,
+      2.0030340099474415,
+      0.55
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      5.25,
+      1,
+      6.4
+     ],
+     "max": [
+      7.25,
+      2.060791787598282,
+      6.5
+     ]
+    },
+    "hit": {
+     "min": [
+      5.25,
+      1,
+      6.2
+     ],
+     "max": [
+      7.25,
+      2.060791787598282,
+      6.5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      3.75,
+      2.3,
+      0
+     ],
+     "max": [
+      4.15,
+      2.75,
+      6.5
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      3.25,
+      0.5,
+      6.28
+     ],
+     "max": [
+      3.946086217649281,
+      1.1575694083236159,
+      6.5
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.33,
+    1.63
+   ],
+   [
+    1.33,
+    4.88
+   ],
+   [
+    4,
+    1.63
+   ],
+   [
+    4,
+    4.88
+   ],
+   [
+    6.67,
+    1.63
+   ],
+   [
+    6.67,
+    4.88
+   ]
+  ],
+  "budget": {
+   "length": 27.25,
+   "elbows": 21
+  },
+  "pressure": {
+   "start": 3.51,
+   "min": 1.3
+  },
+  "parts": {
+   "tee": 3,
+   "valve": 4,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 27,
+   "elbows": 18
+  }
+ },
+ {
+  "id": 24,
+  "name": "Nhà hàng hải sản",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "size": [
+   10.5,
+   3,
+   5.5
+  ],
+  "inlet": {
+   "cell": [
+    19,
+    2,
+    0
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ]
+  },
+  "targets": [
+   {
+    "cell": [
+     0,
+     4,
+     5
+    ],
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen 1"
+   },
+   {
+    "cell": [
+     25,
+     4,
+     22
+    ],
+    "normal": [
+     0,
+     0,
+     -1
+    ],
+    "fixture": "shower",
+    "label": "Vòi sen 2"
+   },
+   {
+    "cell": [
+     42,
+     4,
+     13
+    ],
+    "normal": [
+     -1,
+     0,
+     0
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt 1"
+   },
+   {
+    "cell": [
+     6,
+     4,
+     0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "fixture": "washer",
+    "label": "Máy giặt 2"
+   }
+  ],
+  "obstacles": [
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      9.8,
+      0,
+      2.85
+     ],
+     "max": [
+      10.45,
+      0.85,
+      3.65
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      1.1,
+      0,
+      0.05
+     ],
+     "max": [
+      1.9,
+      0.85,
+      0.7
+     ]
+    }
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      9.85,
+      0,
+      1.75
+     ],
+     "max": [
+      10.5,
+      0.85,
+      2.55
+     ]
+    }
+   },
+   {
+    "kind": "window",
+    "box": {
+     "min": [
+      0,
+      0.9,
+      2.25
+     ],
+     "max": [
+      0.1,
+      2.1597801426425574,
+      4.25
+     ]
+    },
+    "hit": {
+     "min": [
+      0,
+      0.9,
+      2.25
+     ],
+     "max": [
+      0.3,
+      2.1597801426425574,
+      4.25
+     ]
+    },
+    "wall": "W"
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      7.25,
+      0,
+      5.42
+     ],
+     "max": [
+      8.25,
+      2.1,
+      5.5
+     ]
+    },
+    "hit": {
+     "min": [
+      7.25,
+      0,
+      5.15
+     ],
+     "max": [
+      8.25,
+      2.1,
+      5.5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "beam",
+    "box": {
+     "min": [
+      3.75,
+      2.55,
+      0
+     ],
+     "max": [
+      4.15,
+      3,
+      5.5
+     ]
+    }
+   },
+   {
+    "kind": "door",
+    "box": {
+     "min": [
+      2,
+      0,
+      5.42
+     ],
+     "max": [
+      3,
+      2.1,
+      5.5
+     ]
+    },
+    "hit": {
+     "min": [
+      2,
+      0,
+      5.15
+     ],
+     "max": [
+      3,
+      2.1,
+      5.5
+     ]
+    },
+    "wall": "S"
+   },
+   {
+    "kind": "column",
+    "box": {
+     "min": [
+      0.49999999999999994,
+      0,
+      0
+     ],
+     "max": [
+      0.8999999999999999,
+      3,
+      0.4
+     ]
+    }
+   },
+   {
+    "kind": "panel",
+    "box": {
+     "min": [
+      7.5,
+      1,
+      0
+     ],
+     "max": [
+      8.171903773699887,
+      1.6527576022781432,
+      0.22
+     ]
+    },
+    "wall": "N"
+   },
+   {
+    "kind": "washer",
+    "box": {
+     "min": [
+      9.85,
+      0,
+      0.5
+     ],
+     "max": [
+      10.5,
+      0.85,
+      1.3
+     ]
+    }
+   },
+   {
+    "kind": "heater",
+    "box": {
+     "min": [
+      9.25,
+      1.2682059465441853,
+      5
+     ],
+     "max": [
+      10.05,
+      2.2682059465441853,
+      5.5
+     ]
+    },
+    "wall": "S"
+   }
+  ],
+  "lights": [
+   [
+    1.31,
+    1.38
+   ],
+   [
+    1.31,
+    4.13
+   ],
+   [
+    3.94,
+    1.38
+   ],
+   [
+    3.94,
+    4.13
+   ],
+   [
+    6.56,
+    1.38
+   ],
+   [
+    6.56,
+    4.13
+   ],
+   [
+    9.19,
+    1.38
+   ],
+   [
+    9.19,
+    4.13
+   ]
+  ],
+  "budget": {
+   "length": 31.5,
+   "elbows": 19
+  },
+  "pressure": {
+   "start": 1.81,
+   "min": 1
+  },
+  "parts": {
+   "tee": 3,
+   "valve": 4,
+   "meter": 1,
+   "pump": 1
+  },
+  "require": {
+   "valves": true,
+   "meter": true
+  },
+  "par": {
+   "length": 28.5,
+   "elbows": 18
+  }
+ }
+]
