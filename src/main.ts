@@ -34,7 +34,10 @@ const LOW = TOUCH || Math.min(window.innerWidth, window.innerHeight) < 600;
 document.documentElement.classList.toggle('touch', TOUCH);
 const app = document.getElementById('app')!;
 const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, LOW ? 1.5 : 2));
+/** Render resolution cap; on phones it adapts to the measured frame rate (see `adaptResolution`). */
+const MAX_DPR = Math.min(window.devicePixelRatio, 2);
+let dpr = MAX_DPR;
+renderer.setPixelRatio(dpr);
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -63,6 +66,9 @@ gtao.blendIntensity = 0.9;
 if (!LOW) composer.addPass(gtao);
 composer.addPass(new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.4, 0.5, 2.2));
 composer.addPass(new OutputPass());
+// The supplied render target is in CSS pixels: size every pass for the device pixel ratio.
+composer.setPixelRatio(dpr);
+composer.setSize(window.innerWidth, window.innerHeight);
 
 // ───────────────────────── HUD ─────────────────────────
 
@@ -1000,9 +1006,32 @@ function updateWater(dt: number, t: number) {
   }
 }
 
+/**
+ * Dynamic resolution for phones/tablets: drop the pixel ratio when the frame rate sags,
+ * raise it back when there is headroom. Keeps the image sharp on fast devices.
+ */
+let perfT = 0;
+let perfN = 0;
+function adaptResolution(rawDt: number) {
+  if (!LOW || document.hidden || rawDt > 0.5) return; // ignore the gap after a tab/app switch
+  perfT += rawDt;
+  perfN++;
+  if (perfT < 2) return;
+  const fps = perfN / perfT;
+  perfT = perfN = 0;
+  const next = fps < 40 ? Math.max(1, dpr - 0.25) : fps > 57 ? Math.min(MAX_DPR, dpr + 0.25) : dpr;
+  if (next === dpr) return;
+  dpr = next;
+  renderer.setPixelRatio(dpr);
+  composer.setPixelRatio(dpr);
+  composer.setSize(window.innerWidth, window.innerHeight);
+}
+
 function frame() {
   timer.update();
-  const dt = Math.min(0.05, timer.getDelta());
+  const rawDt = timer.getDelta();
+  adaptResolution(rawDt);
+  const dt = Math.min(0.05, rawDt);
   const t = timer.getElapsed();
   controls.update();
 
@@ -1081,6 +1110,7 @@ if (import.meta.env.DEV) {
     openWater,
     load: loadLevel,
     count: () => LEVELS.length,
+    res: () => ({ dpr, canvas: renderer.domElement.width, rt: composer.renderTarget1.width, css: window.innerWidth }),
     mem: () => ({ ...renderer.info.memory, programs: renderer.info.programs?.length }),
     screen(d: V3, dist: number) {
       const p = v3(game.net.end).addScaledVector(vec(d), dist).project(camera);
