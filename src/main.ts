@@ -1105,6 +1105,7 @@ if (import.meta.env.DEV) {
       return ok;
     },
     branches: () => game.net.branches.map((b) => ({ parent: b.parent, target: b.target, n: b.pts.length })),
+    tapInfo: (i: number) => ({ c: v3(game.level.targets[i].cell).toArray(), n: game.level.targets[i].normal }),
     problems: () => game.net.problems(),
     stats: () => game.net.stats(),
     openWater,

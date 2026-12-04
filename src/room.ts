@@ -561,18 +561,20 @@ function buildSink(g: THREE.Group, opts: FixtureOpts) {
     // drain trap (the U-bend from the reference video)
     const trapCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(0, 0.2, 0.27),
-      new THREE.Vector3(0, 0.08, 0.27),
-      new THREE.Vector3(0, 0.0, 0.22),
-      new THREE.Vector3(0, 0.05, 0.16),
-      new THREE.Vector3(0, 0.1, 0.1),
-      new THREE.Vector3(0, 0.1, 0.0),
+      new THREE.Vector3(0, 0.125, 0.27),
+      new THREE.Vector3(0, 0.092, 0.235),
+      new THREE.Vector3(0, 0.12, 0.175),
+      new THREE.Vector3(0, 0.155, 0.1),
+      new THREE.Vector3(0, 0.155, 0.0),
     ]);
+    // (kept above the supply pipe, which runs into the wall at y = 0)
     const trap = new THREE.Mesh(new THREE.TubeGeometry(trapCurve, 40, 0.016, 12), M.chrome);
     const hoseCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0, 0.07),
-      new THREE.Vector3(0.05, 0.05, 0.1),
-      new THREE.Vector3(0.04, 0.17, 0.09),
-      new THREE.Vector3(0, top, 0.07),
+      new THREE.Vector3(0, 0.058, 0.06),
+      new THREE.Vector3(0.045, 0.095, 0.07),
+      new THREE.Vector3(0.08, 0.18, 0.09),
+      new THREE.Vector3(0.04, 0.32, 0.09),
+      new THREE.Vector3(0, top, 0.075),
     ]);
     const hose = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 30, 0.006, 8), M.steel);
     g.add(trap, hose);
@@ -604,6 +606,28 @@ function angleValve(g: THREE.Group) {
   stem.rotation.x = Math.PI / 2;
   stem.position.z = 0.08;
   g.add(escutcheon, valve, handle, stem);
+}
+
+/** Chrome angle valve clamped on the supply pipe's end, outlet up for the tap hose. */
+function supplyValve(g: THREE.Group) {
+  const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 32), M.chrome);
+  rose.rotation.x = Math.PI / 2;
+  rose.position.z = 0.005;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.039, 0.039, 0.075, 24), M.chrome);
+  body.rotation.x = Math.PI / 2;
+  body.position.z = 0.055;
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.043, 0.043, 0.018, 6), M.chrome);
+  nut.rotation.x = Math.PI / 2;
+  nut.position.z = 0.1;
+  const outlet = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.03, 16), M.chrome);
+  outlet.position.set(0, 0.048, 0.06);
+  const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03, 12), M.chrome);
+  spindle.rotation.z = Math.PI / 2;
+  spindle.position.set(-0.052, 0, 0.055);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.014, 6), M.chrome);
+  knob.rotation.z = Math.PI / 2;
+  knob.position.set(-0.07, 0, 0.055);
+  g.add(rose, body, nut, outlet, spindle, knob);
 }
 
 function makeMarker(at: THREE.Vector3, n: THREE.Vector3) {
@@ -661,9 +685,10 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
     return fx;
   }
 
-  angleValve(g);
+  if (t.fixture === 'shower') angleValve(g);
 
   if (t.fixture === 'sink') {
+    supplyValve(g);
     const s = buildSink(g, {});
     fx.spout = toWorldPt(s.spoutLocal.x, s.spoutLocal.y, s.spoutLocal.z);
     fx.basinY = toWorldPt(0, s.basinLocalY, 0).y;
@@ -707,22 +732,38 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
     fx.spray = true;
     fx.basinFill = puddle;
   } else {
-    // wall bib tap with lever handle
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 16), M.brass);
+    // Brass bib tap on a wall-plate fitting: the supply pipe plugs into the back socket,
+    // the spout drops from underneath and the lever sits on the bonnet on top.
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.008, 6), M.brass);
+    plate.rotation.x = Math.PI / 2;
+    plate.position.z = 0.004;
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.1, 24), M.brass);
     body.rotation.x = Math.PI / 2;
-    body.position.set(0, 0, 0.13);
-    const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.018, 0.07, 16), M.brass);
-    spout.position.set(0, -0.04, 0.17);
-    const lever = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.015, 0.015), M.redPaint);
-    lever.position.set(0, 0.035, 0.14);
-    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.03), M.brass);
-    spindle.position.set(0, 0.02, 0.14);
-    g.add(body, spout, lever, spindle);
-    fx.spout = toWorldPt(0, -0.075, 0.17);
+    body.position.z = 0.06;
+    const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.047, 0.047, 0.022, 6), M.brass);
+    nut.rotation.x = Math.PI / 2;
+    nut.position.z = 0.115;
+    const bonnet = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.035, 6), M.brass);
+    bonnet.position.set(0, 0.055, 0.06);
+    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.03, 10), M.steel);
+    spindle.position.set(0, 0.085, 0.06);
+    const lever = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.014, 0.018), M.redPaint);
+    lever.position.set(0.035, 0.1, 0.06);
+    const spoutCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.02, 0.06),
+      new THREE.Vector3(0, -0.07, 0.064),
+      new THREE.Vector3(0, -0.095, 0.085),
+      new THREE.Vector3(0, -0.125, 0.098),
+    ]);
+    const spout = new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 16, 0.016, 14), M.brass);
+    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.025, 16), M.brass);
+    nozzle.position.set(0, -0.13, 0.099);
+    g.add(plate, body, nut, bonnet, spindle, lever, spout, nozzle);
+    fx.spout = toWorldPt(0, -0.143, 0.099);
     if (t.fixture === 'tap') {
       const bucketProf = [new THREE.Vector2(0, 0), new THREE.Vector2(0.13, 0), new THREE.Vector2(0.16, 0.3), new THREE.Vector2(0.155, 0.3), new THREE.Vector2(0.125, 0.01), new THREE.Vector2(0, 0.01)];
       const bucket = new THREE.Mesh(new THREE.LatheGeometry(bucketProf, 32), new THREE.MeshStandardMaterial({ color: 0x2c6fb8, roughness: 0.5, side: THREE.DoubleSide }));
-      const bp = toWorldPt(0, 0, 0.3);
+      const bp = toWorldPt(0, 0, 0.2); // under the spout, clear of the supply pipe above
       bucket.position.set(bp.x, 0, bp.z);
       root.add(shadowed(bucket));
       const water = new THREE.Mesh(
@@ -734,7 +775,6 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
       root.add(water);
       fx.basinY = 0.04;
       fx.basinFill = water;
-      // the stream should land in the bucket: move spout over the bucket centre slightly
     } else {
       let nearest: THREE.Object3D | undefined;
       let best = Infinity;
@@ -748,9 +788,9 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
       fx.washerDrum = nearest;
       fx.basinY = 0.9;
       const hoseCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, -0.075, 0.17),
-        new THREE.Vector3(0, -0.15, 0.17),
-        new THREE.Vector3(0.05, -0.2, 0.1),
+        new THREE.Vector3(0, -0.14, 0.099),
+        new THREE.Vector3(0, -0.2, 0.11),
+        new THREE.Vector3(0.05, -0.25, 0.1),
         new THREE.Vector3(0.02, -0.15 - (wall.y - 0.85), 0.06),
       ]);
       const hose = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 30, 0.012, 10), new THREE.MeshStandardMaterial({ color: 0x8a8f94, roughness: 0.6 }));
