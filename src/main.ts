@@ -16,6 +16,7 @@ import { btn, icon } from './icons';
 import { isMuted, sfx, toggleMute } from './audio';
 import { LEVELS, SANDBOX } from './campaign';
 import {
+  BIB_TAPS,
   GRID, PART_NAMES, PipeNet, World, autoParts, dirOf, partsAllowed, solve,
   type LevelDef, type PartKind, type V3,
 } from './logic';
@@ -313,8 +314,8 @@ function openMenu() {
   $('menu').classList.remove('hidden');
 }
 
-/** End cell of a connected branch: the target's wall / stack cell. */
-const targetEnd = (ti: number) => game.level.targets[ti].cell;
+/** Pipe points from a branch's last cell to its target: into the wall / stack port, or none for a bracket-mounted bib tap. */
+const targetTail = (ti: number): THREE.Vector3[] => (BIB_TAPS.has(game.level.targets[ti].fixture) ? [] : [v3(game.level.targets[ti].cell)]);
 
 const endCapGeo = new THREE.CylinderGeometry(0.039, 0.039, 0.035, 24);
 const endCapActive = new THREE.MeshStandardMaterial({ color: 0xffd84d, emissive: 0x6a5200, roughness: 0.4 });
@@ -341,7 +342,7 @@ function rebuild() {
   const bounds = { size: new THREE.Vector3(...game.level.size) };
   net.branches.forEach((b, bi) => {
     const pts = b.pts.map(v3);
-    if (b.target >= 0) pts.push(v3(targetEnd(b.target)));
+    if (b.target >= 0) pts.push(...targetTail(b.target));
     if (pts.length >= 2) g.add(buildPipe(pts, bounds));
     if (b.parent >= 0 && b.pts.length >= 2) {
       const run = net.runDirAt(b.parent, b.pts[0]);
@@ -758,7 +759,7 @@ function showHint() {
   clearHint();
   if (!sol) return toast('Không còn đường hợp lệ từ vị trí này — hãy hoàn tác vài bước.', 'warn');
   const pts = sol.pts.map(v3);
-  pts.push(v3(targetEnd(sol.target)));
+  pts.push(...targetTail(sol.target));
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
   const line = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: 0xffd84d, dashSize: 0.12, gapSize: 0.08, depthTest: false, transparent: true }));
   line.computeLineDistances();
@@ -815,7 +816,7 @@ function openWater() {
     }
     starts[bi] = start;
     const pts = b.pts.map(v3);
-    if (b.target >= 0) pts.push(v3(targetEnd(b.target)));
+    if (b.target >= 0) pts.push(...targetTail(b.target));
     const fill = new WaterFill(pts);
     game.root.add(fill.mesh);
     game.flows.push({ fill, start, bi, done: false });

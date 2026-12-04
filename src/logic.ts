@@ -114,6 +114,9 @@ export function wallBox(p: V3, n: V3, half: number, out0: number, out1: number, 
   return { min, max };
 }
 
+/** Fixtures fed by a bracket-mounted bib tap: the pipe ends in the tap's hub one cell off the wall. */
+export const BIB_TAPS: ReadonlySet<FixtureKind> = new Set(['tap', 'washer']);
+
 /** Collision boxes of fixtures (sink basins, buckets, soil stacks, shower heads...). */
 export function fixtureBoxes(level: LevelDef): Box[] {
   const out: Box[] = [];
@@ -121,6 +124,8 @@ export function fixtureBoxes(level: LevelDef): Box[] {
     const p = toWorld(t.cell);
     if (t.fixture === 'sink') out.push(wallBox(p, t.normal, 0.3, 0, 0.52, p[1] + 0.18, p[1] + 0.42));
     if (t.fixture === 'tap') out.push(wallBox(p, t.normal, 0.18, 0.12, 0.48, 0, 0.32));
+    // the tap body sticks out of its hub, so no pipe can come straight in from the room side
+    if (BIB_TAPS.has(t.fixture)) out.push(wallBox(p, t.normal, 0.05, 0.3, 0.42, p[1] - 0.15, p[1] + 0.1));
     if (t.fixture === 'shower') out.push(wallBox(p, t.normal, 0.12, 0, 0.42, p[1] + 0.12, p[1] + 1.25));
     if (t.fixture === 'stack') {
       // vertical soil stack, the port cell sits on its axis
