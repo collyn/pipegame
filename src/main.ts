@@ -21,7 +21,7 @@ import {
 } from './logic';
 import { FINISHES, M, setPipeFinish, type PipeFinish } from './materials';
 import { buildPart, buildPipe, buildTee, disposeDeep, disposeGroup } from './pipeMesh';
-import { buildRoom, type FixtureFx, type RoomBuild } from './room';
+import { bibSpout, buildRoom, type FixtureFx, type RoomBuild } from './room';
 import { loadSurfaces } from './textures';
 import { WaterFill, WaterStream } from './water';
 
@@ -330,12 +330,14 @@ function cellPos(c: V3) {
 }
 
 /**
- * Pipe points from a branch's last cell to its target: into the wall / stack port; none when the
- * pipe already ends at the wall port (arrived inside the wall) or in a bracket-mounted bib tap's hub.
+ * Pipe points from a branch's last cell to its target: into the wall / stack port; out of the wall
+ * into the fixture when it arrived inside the wall; none for a bracket-mounted bib tap's hub.
  */
 function targetTail(ti: number, end: V3): THREE.Vector3[] {
   const t = game.level.targets[ti];
-  return eq(end, t.cell) || BIB_TAPS.has(t.fixture) ? [] : [cellPos(t.cell)];
+  // arrived inside the wall: elbow out of the chase into the fixture's wall fitting
+  if (eq(end, t.cell)) return [v3(t.cell).addScaledVector(vec(t.normal), 0.025)];
+  return BIB_TAPS.has(t.fixture) ? [] : [cellPos(t.cell)];
 }
 
 const SURF_AXIS: Record<Surface, [number, 'min' | 'max']> = {
@@ -478,7 +480,11 @@ function rebuild() {
     const inWall = b ? eq(net.endOf(b), game.level.targets[ti].cell) : w.wallTargets[ti];
     fx.bib.wall.visible = inWall;
     fx.bib.hub.visible = !inWall;
-    fx.spout = inWall ? fx.bib.spoutWall : fx.bib.spoutHub;
+    // a pipe coming straight in from the room takes the hub's front socket: the tap turns sideways
+    const n = game.level.targets[ti].normal;
+    const ld = b && net.lastDirOf(b);
+    fx.bib.hubHead.rotation.y = ld && eq(ld, [-n[0], -n[1], -n[2]]) ? Math.PI / 2 : 0;
+    fx.spout = bibSpout(inWall ? fx.bib.wallNozzle : fx.bib.hubNozzle);
   });
   game.pipe = g;
   game.root.add(g);
