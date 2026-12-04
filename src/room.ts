@@ -19,6 +19,8 @@ export interface FixtureFx {
   basinFill?: THREE.Mesh; // water surface in sink / bucket / washer porthole
   washerDrum?: THREE.Object3D;
   marker: THREE.Group;
+  /** bib taps: the bracket and the in-wall mounting, shown depending on how the pipe arrives */
+  bib?: { hub: THREE.Object3D; wall: THREE.Object3D; spoutHub: THREE.Vector3; spoutWall: THREE.Vector3 };
 }
 
 export interface RoomBuild {
@@ -645,6 +647,73 @@ function makeMarker(at: THREE.Vector3, n: THREE.Vector3) {
   return marker;
 }
 
+/**
+ * Brass bib tap in the fixture frame (origin on the wall at the port, +Z into the room).
+ * 'hub': on a galvanized bracket one cell out, the supply pipe ends in its hub.
+ * 'wall': screwed into a wall outlet through a rose, on an extension long enough to reach the bucket.
+ * The washer valve has a short hose outlet instead of a spout, with the hose to the machine.
+ */
+function bibTap(washer: boolean, mount: 'hub' | 'wall', wallY: number) {
+  const g = new THREE.Group();
+  const hz = mount === 'hub' ? GRID : 0.1; // where the tap body starts
+  if (mount === 'hub') {
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.012), M.galvanized);
+    plate.position.z = 0.006;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.006, hz - 0.03), M.galvanized);
+    arm.position.set(0, -0.045, (hz - 0.03) / 2);
+    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.05, 0.03), M.galvanized);
+    strut.position.set(0, -0.025, hz - 0.03);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.043, 24, 16), M.brass);
+    ball.position.z = hz;
+    g.add(plate, arm, strut, ball);
+  } else {
+    const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.01, 28), M.chrome);
+    rose.rotation.x = Math.PI / 2;
+    rose.position.z = 0.005;
+    const nipple = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, hz, 16), M.brass);
+    nipple.rotation.x = Math.PI / 2;
+    nipple.position.z = hz / 2;
+    g.add(rose, nipple);
+  }
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.034, 0.08, 20), M.brass);
+  body.rotation.x = Math.PI / 2;
+  body.position.z = hz + 0.06;
+  const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.018, 6), M.brass);
+  nut.rotation.x = Math.PI / 2;
+  nut.position.z = hz + 0.03;
+  const bonnet = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.03, 6), M.brass);
+  bonnet.position.set(0, 0.04, hz + 0.07);
+  const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.025, 10), M.steel);
+  spindle.position.set(0, 0.065, hz + 0.07);
+  const lever = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.013, 0.016), washer ? M.plastic(0x1d5fb4) : M.redPaint);
+  lever.position.set(0.03, 0.078, hz + 0.07);
+  g.add(body, nut, bonnet, spindle, lever);
+  const tip = washer ? new THREE.Vector3(0, -0.075, hz + 0.08) : new THREE.Vector3(0, -0.13, hz + 0.115);
+  const spoutCurve = washer
+    ? new THREE.LineCurve3(new THREE.Vector3(0, -0.01, hz + 0.08), tip)
+    : new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, -0.01, hz + 0.08),
+        new THREE.Vector3(0, -0.07, hz + 0.085),
+        new THREE.Vector3(0, -0.1, hz + 0.105),
+        tip,
+      ]);
+  const spout = new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 16, 0.015, 14), M.brass);
+  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.022, 16), M.brass);
+  nozzle.position.copy(tip);
+  g.add(spout, nozzle);
+  if (washer) {
+    // fill hose down behind the machine
+    const hoseCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, tip.y - 0.01, tip.z),
+      new THREE.Vector3(0, -0.16, tip.z - 0.02),
+      new THREE.Vector3(0.05, -0.22, 0.12),
+      new THREE.Vector3(0.02, -0.15 - (wallY - 0.85), 0.06),
+    ]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 30, 0.012, 10), new THREE.MeshStandardMaterial({ color: 0x8a8f94, roughness: 0.6 })));
+  }
+  return { group: g, tip };
+}
+
 function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums: THREE.Object3D[]): FixtureFx {
   const wall = v(toWorld(t.cell));
   const n = v(t.normal);
@@ -732,45 +801,14 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
     fx.spray = true;
     fx.basinFill = puddle;
   } else {
-    // Bib tap on a wall bracket one cell out: the supply pipe ends in the brass hub (from any side
-    // but the front), the tap screws onto the hub's front, spout down, lever on top.
-    const hz = GRID;
+    // Bib tap, in two mountings: on a wall bracket one cell out when the supply arrives exposed
+    // (the pipe ends in the tap's hub), or screwed into a wall outlet when it arrives inside the wall.
     const washer = t.fixture === 'washer';
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.012), M.galvanized);
-    plate.position.z = 0.006;
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.006, hz - 0.03), M.galvanized);
-    arm.position.set(0, -0.045, (hz - 0.03) / 2);
-    const strut = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.05, 0.03), M.galvanized);
-    strut.position.set(0, -0.025, hz - 0.03);
-    const hub = new THREE.Mesh(new THREE.SphereGeometry(0.043, 24, 16), M.brass);
-    hub.position.z = hz;
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.034, 0.08, 20), M.brass);
-    body.rotation.x = Math.PI / 2;
-    body.position.z = hz + 0.06;
-    const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.018, 6), M.brass);
-    nut.rotation.x = Math.PI / 2;
-    nut.position.z = hz + 0.04;
-    const bonnet = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.03, 6), M.brass);
-    bonnet.position.set(0, 0.04, hz + 0.07);
-    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.025, 10), M.steel);
-    spindle.position.set(0, 0.065, hz + 0.07);
-    const lever = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.013, 0.016), washer ? M.plastic(0x1d5fb4) : M.redPaint);
-    lever.position.set(0.03, 0.078, hz + 0.07);
-    g.add(plate, arm, strut, hub, body, nut, bonnet, spindle, lever);
-    const tip = washer ? new THREE.Vector3(0, -0.075, hz + 0.08) : new THREE.Vector3(0, -0.13, hz + 0.115);
-    const spoutCurve = washer
-      ? new THREE.LineCurve3(new THREE.Vector3(0, -0.01, hz + 0.08), tip)
-      : new THREE.CatmullRomCurve3([
-          new THREE.Vector3(0, -0.01, hz + 0.08),
-          new THREE.Vector3(0, -0.07, hz + 0.085),
-          new THREE.Vector3(0, -0.1, hz + 0.105),
-          tip,
-        ]);
-    const spout = new THREE.Mesh(new THREE.TubeGeometry(spoutCurve, 16, 0.015, 14), M.brass);
-    const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.022, 16), M.brass);
-    nozzle.position.copy(tip);
-    g.add(spout, nozzle);
-    fx.spout = toWorldPt(tip.x, tip.y - 0.012, tip.z);
+    const hub = bibTap(washer, 'hub', wall.y);
+    const onWall = bibTap(washer, 'wall', wall.y);
+    g.add(hub.group, onWall.group);
+    fx.bib = { hub: hub.group, wall: onWall.group, spoutHub: toWorldPt(hub.tip.x, hub.tip.y - 0.012, hub.tip.z), spoutWall: toWorldPt(onWall.tip.x, onWall.tip.y - 0.012, onWall.tip.z) };
+    fx.spout = fx.bib.spoutHub;
     if (t.fixture === 'tap') {
       const bucketProf = [new THREE.Vector2(0, 0), new THREE.Vector2(0.13, 0), new THREE.Vector2(0.16, 0.3), new THREE.Vector2(0.155, 0.3), new THREE.Vector2(0.125, 0.01), new THREE.Vector2(0, 0.01)];
       const bucket = new THREE.Mesh(new THREE.LatheGeometry(bucketProf, 32), new THREE.MeshStandardMaterial({ color: 0x2c6fb8, roughness: 0.5, side: THREE.DoubleSide }));
@@ -798,14 +836,6 @@ function buildFixture(level: LevelDef, t: Target, root: THREE.Group, washerDrums
       }
       fx.washerDrum = nearest;
       fx.basinY = 0.9;
-      const hoseCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, -0.085, GRID + 0.08),
-        new THREE.Vector3(0, -0.16, GRID + 0.06),
-        new THREE.Vector3(0.05, -0.22, 0.12),
-        new THREE.Vector3(0.02, -0.15 - (wall.y - 0.85), 0.06),
-      ]);
-      const hose = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 30, 0.012, 10), new THREE.MeshStandardMaterial({ color: 0x8a8f94, roughness: 0.6 }));
-      g.add(hose);
       if (nearest) fx.basinFill = nearest.parent!.getObjectByName('water') as THREE.Mesh;
     }
   }

@@ -111,7 +111,8 @@ export const SANDBOX: LevelDef = {
     id: 0,
     name: 'Xưởng tự do',
     sandbox: true,
-    brief: 'Chế độ tự do: không giới hạn, đổi vật liệu ống và chụp ảnh tác phẩm của bạn.',
+    brief: 'Chế độ tự do: không giới hạn, đổi vật liệu ống, đi ống âm tường/sàn/trần và chụp ảnh tác phẩm của bạn.',
+    conceal: ['N', 'S', 'W', 'E', 'floor', 'ceil'],
     size: [8, 3, 6],
     inlet: { cell: [0, 2, 12], normal: [1, 0, 0] },
     targets: [

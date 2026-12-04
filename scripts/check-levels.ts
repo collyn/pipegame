@@ -10,7 +10,7 @@ for (const lvl of LEVELS) {
     continue;
   }
   const t0 = performance.now();
-  const sol = verifyLevel(w);
+  const sol = [2, 1, 0].map((k) => verifyLevel(w, k)).find(Boolean) ?? null;
   const ms = (performance.now() - t0).toFixed(0);
   if (!sol || !sizeOk) {
     ok = false;
@@ -19,7 +19,7 @@ for (const lvl of LEVELS) {
   }
   const st = sol.stats;
   console.log(
-    `✓ Level ${lvl.id} ${lvl.name}: ${sol.length.toFixed(2)} m / ${lvl.budget.length} m, ` +
+    `✓ Level ${lvl.id} ${lvl.name}: ${sol.length.toFixed(2)} m / ${lvl.budget.length} m${lvl.conceal ? ` (lộ ${sol.exposed.toFixed(2)} m)` : ""}, ` +
       `${sol.elbows} elbows / ${lvl.budget.elbows}, taps ${st.tapPressure.map((p) => p?.toFixed(2)).join(', ')} bar (min ${lvl.pressure.min}) [${ms} ms]`,
   );
   sol.net.branches.forEach((b, i) => console.log(`   b${i}${b.parent >= 0 ? `<-b${b.parent}` : ''}:`, b.pts.map((c) => `(${c.join(',')})`).join(' → ')));

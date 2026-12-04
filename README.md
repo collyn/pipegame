@@ -33,6 +33,12 @@ Kết nối repo trong Cloudflare Pages với cấu hình:
 - Nhấp vào đoạn ống thẳng để lắp linh kiện: **chạc T** (rẽ nhánh, −0,15 bar ở nhánh rẽ),
   **van khóa** (−0,05 bar), **đồng hồ nước** (−0,1 bar), **bơm tăng áp** (+1,2 bar cho phía sau).
 - Màn thoát nước: không được đi lên, mỗi 2 m ngang phải hạ xuống.
+- Đi ống âm (`conceal` trong level): ở phòng đã hoàn thiện (nhà tắm, WC, bếp, văn phòng…) có thể kéo ống vào
+  **tường**, **sàn** hoặc **trần giả** tùy màn; cửa, cửa sổ, tủ, dầm… vẫn chặn. Ống âm hiện thành vệt vữa/láng mới
+  trên bề mặt (nhìn thấy ống khi tường bị cắt), chỗ ống chui vào tường có nắp chụp, van/đồng hồ/bơm âm tường có
+  ô thăm. Vòi xả tự đổi kiểu lắp: bắt vào tường nếu ống đến trong tường, trên giá đỡ nếu ống đến lộ.
+  Ống lộ ra ngoài bị tính vào điểm: 3 sao cần ≤ số mét ống lộ của lời giải tham chiếu (solver ưu tiên đi âm).
+  Phòng kỹ thuật, tầng hầm, xưởng, trạm rửa xe và màn thoát nước vẫn đi nổi.
 - 24 màn khó dần (màn 1–5 làm tay, 6–24 sinh tự động có kiểm chứng), mở khóa tuần tự; `?all` trên URL để mở hết.
 - Xưởng tự do: không giới hạn, đổi vật liệu ống (PVC, PPR, đồng, thép), chụp ảnh.
 - Phím: Ctrl+Z/Backspace hoàn tác · R làm lại · H gợi ý · M chọn màn · Space mở nước.

@@ -34,9 +34,10 @@ export interface Bounds {
 
 /**
  * Build the visual pipe for a polyline of world points (axis-aligned segments).
- * Adds elbows with sockets at corners and wall brackets along straight runs.
+ * Adds elbows with sockets at corners and wall brackets along straight runs
+ * (none on `buried` segments, which lie inside a wall, the floor or the ceiling void).
  */
-export function buildPipe(points: THREE.Vector3[], bounds: Bounds, materials = { pipe: M.pvc as THREE.Material }) {
+export function buildPipe(points: THREE.Vector3[], bounds: Bounds, buried: boolean[] = []) {
   const g = new THREE.Group();
   const n = points.length;
   if (n < 2) return g;
@@ -50,8 +51,8 @@ export function buildPipe(points: THREE.Vector3[], bounds: Bounds, materials = {
     const d = dirs[i];
     if (isCorner(i)) a.addScaledVector(d, BEND_R);
     if (isCorner(i + 1)) b.addScaledVector(d, -BEND_R);
-    if (a.distanceTo(b) > 0.001) g.add(cylinder(cylGeo, materials.pipe, a, b));
-    addBrackets(g, points[i], points[i + 1], d, bounds);
+    if (a.distanceTo(b) > 0.001) g.add(cylinder(cylGeo, M.pvc, a, b));
+    if (!buried[i]) addBrackets(g, points[i], points[i + 1], d, bounds);
   }
   for (let i = 1; i < n - 1; i++) {
     const c = points[i];

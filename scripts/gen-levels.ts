@@ -4,7 +4,7 @@
 import { writeFileSync } from 'node:fs';
 import { HANDMADE } from '../src/levels';
 import {
-  type Box, type FixtureKind, type LevelDef, type Obstacle, type Target, type V3,
+  type Box, type FixtureKind, type LevelDef, type Obstacle, type Surface, type Target, type V3,
   GRID, PipeNet, World, fixtureBoxes, solveLevel, verifyLevel, wallBox,
 } from '../src/logic';
 
@@ -191,6 +191,30 @@ const SUPPLY_NAMES = [
   'Nhà hàng hải sản', 'Ký túc xá', 'Hồ bơi – phòng kỹ thuật',
 ];
 const DRAIN_NAMES = ['Thoát nước bếp', 'Thoát nước tầng hầm', 'Thoát nước phòng giặt', 'Thoát nước khách sạn'];
+const WALLS4: Surface[] = ['N', 'S', 'W', 'E'];
+/** Where a room of this kind lets you bury pipes: finished rooms are chased/screeded, offices have a false
+ *  ceiling, plant rooms, basements, workshops and car washes keep everything on brackets. */
+const CONCEAL: Record<string, Surface[]> = {
+  'Phòng tắm gia đình': [...WALLS4, 'floor'],
+  'Bếp nhà hàng': WALLS4,
+  'Khu giặt là': WALLS4,
+  'Vệ sinh văn phòng': [...WALLS4, 'ceil'],
+  'Phòng thay đồ': [...WALLS4, 'floor'],
+  'Dãy nhà trọ': WALLS4,
+  'Phòng rửa bệnh viện': [...WALLS4, 'ceil'],
+  'Khu vệ sinh trường học': [...WALLS4, 'floor'],
+  'Phòng thí nghiệm': [...WALLS4, 'ceil'],
+  'Bếp ăn công nghiệp': WALLS4,
+  'Spa & xông hơi': [...WALLS4, 'floor', 'ceil'],
+  'Nhà hàng hải sản': [...WALLS4, 'ceil'],
+};
+function concealNote(c: Surface[]) {
+  const where = [c.some((x) => WALLS4.includes(x)) && 'âm tường', c.includes('floor') && 'âm sàn', c.includes('ceil') && 'trên trần giả']
+    .filter(Boolean)
+    .join(', ');
+  return ` Phòng đã hoàn thiện: hãy đi ống ${where} (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.`;
+}
+
 const LABELS: Record<FixtureKind, string> = { sink: 'Lavabo', tap: 'Vòi xả', shower: 'Vòi sen', washer: 'Máy giặt', stack: 'Ống đứng' };
 
 interface Spec {
@@ -375,7 +399,7 @@ const out: LevelDef[] = [];
 for (const h of [...HANDMADE].sort((a, b) => a.id - b.id)) {
   const sol = verifyLevel(new World(h));
   if (!sol) throw new Error(`hand-made level ${h.id} unsolvable`);
-  out.push({ ...h, par: { length: sol.length, elbows: sol.elbows } });
+  out.push({ ...h, par: { length: sol.length, elbows: sol.elbows, ...(h.conceal ? { exposed: sol.exposed } : {}) } });
   console.log(`✓ ${h.id} ${h.name} (hand-made) par ${sol.length} m / ${sol.elbows} co`);
 }
 
@@ -408,11 +432,22 @@ for (let id = first; id <= TOTAL; id++) {
     if (!best || Math.abs(score(t) - want) < Math.abs(score(best) - want)) best = t;
   }
   if (!best) throw new Error(`could not generate level ${id}`);
+  const conceal = CONCEAL[best.name];
+  if (conceal) {
+    // added after tuning so the layouts stay put; par is recomputed with buried routes preferred
+    const c: LevelDef = { ...best, conceal, brief: best.brief + concealNote(conceal) };
+    // prefer burying strongly; if that greedy route runs out of length/pressure, prefer it less
+    const v = [2, 1, 0].map((k) => verifyLevel(new World(c), k)).find(Boolean);
+    if (v) {
+      c.par = { length: v.length, elbows: v.elbows, exposed: v.exposed };
+      best = c;
+    } else console.log(`  ! ${id}: no valid buried route, keeping it exposed`);
+  }
   out.push(best);
-  const st = verifyLevel(new World(best))!.stats;
+  const st = [2, 1, 0].map((k) => verifyLevel(new World(best!), k)).find(Boolean)!.stats;
   console.log(
     `✓ ${id} ${best.name}${drain ? ' [drain]' : ''}: ${best.size.join('×')} m, ${best.targets.length} vòi, ${best.obstacles.length} vật cản, ` +
-      `par ${best.par!.length} m/${best.par!.elbows} co (budget ${best.budget.length}/${best.budget.elbows}), ` +
+      `par ${best.par!.length} m/${best.par!.elbows} co${best.conceal ? `/lộ ${best.par!.exposed} m` : ''} (budget ${best.budget.length}/${best.budget.elbows}), ` +
       `P ${best.pressure.start}→min ${best.pressure.min} taps ${st.tapPressure.map((p) => p?.toFixed(2)).join(',')} ` +
       `parts ${JSON.stringify(best.parts)} score ${score(best).toFixed(1)}`,
   );

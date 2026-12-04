@@ -12,6 +12,8 @@ export const K_VALVE = 0.05; // bar lost through a valve
 export const K_METER = 0.1; // bar lost through a water meter
 export const PUMP_BOOST = 1.2; // bar added by a booster pump
 export const DRAIN_RUN = 8; // drain: max horizontal cells (2 m) before the pipe must drop
+/** Solver: extra cost of an exposed cell where it could have been buried, in half cells (2 = an exposed cell costs double). */
+export const EXPOSED_COST = 2;
 
 export type V3 = [number, number, number];
 export interface Box {
@@ -34,6 +36,10 @@ export interface Port {
   cell: V3; // grid cell on the wall plane (or the cell above, for a vertical port)
   normal: V3; // unit axis vector pointing from `cell` into the room
 }
+
+/** Room surfaces a pipe may be buried in: chased walls, floor screed, the void above a false ceiling. */
+export type Surface = 'N' | 'S' | 'W' | 'E' | 'floor' | 'ceil';
+export const SURFACE_NAMES: Record<Surface, string> = { N: 'tường', S: 'tường', W: 'tường', E: 'tường', floor: 'sàn', ceil: 'trần' };
 
 export type FixtureKind = 'sink' | 'tap' | 'washer' | 'shower' | 'stack';
 export interface Target extends Port {
@@ -70,8 +76,10 @@ export interface LevelDef {
   /** inventory of placeable parts (tee defaults to targets-1+1) */
   parts?: Partial<Record<PartKind | 'tee', number>>;
   require?: { valves?: boolean; meter?: boolean };
+  /** surfaces pipes may run inside (default: none — every pipe is exposed on brackets) */
+  conceal?: Surface[];
   /** reference solution (filled by scripts/gen-levels.ts) */
-  par?: { length: number; elbows: number };
+  par?: { length: number; elbows: number; exposed?: number };
 }
 
 export const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -150,6 +158,9 @@ export class World {
   readonly inletWall: V3;
   readonly targetCells: V3[];
   readonly drain: boolean;
+  readonly conceal: ReadonlySet<Surface>;
+  /** The main line starts with a fixed stub into the room (false when it may leave the inlet inside the wall). */
+  readonly inletStub: boolean;
 
   constructor(readonly level: LevelDef) {
     this.n = scale(level.size, 1 / GRID).map(Math.round) as V3;
@@ -158,21 +169,52 @@ export class World {
     this.inletCell = add(level.inlet.cell, level.inlet.normal);
     this.targetCells = level.targets.map((t) => add(t.cell, t.normal));
     this.drain = level.mode === 'drain';
+    this.conceal = new Set(level.conceal ?? []);
+    const inSurf = this.surfacesOf(level.inlet.cell);
+    this.inletStub = !inSurf.length || !inSurf.every((f) => this.conceal.has(f));
+    this.wallTargets = level.targets.map((t) => {
+      const f = this.surfacesOf(t.cell);
+      return t.fixture !== 'stack' && f.length > 0 && f.every((x) => this.conceal.has(x));
+    });
+  }
+  /** Per target: can the pipe reach its wall port from inside the wall? */
+  readonly wallTargets: boolean[];
+
+  /** Surfaces whose plane the cell lies on (empty for a room cell). */
+  surfacesOf(c: V3): Surface[] {
+    const n = this.n;
+    const out: Surface[] = [];
+    if (c[0] === 0) out.push('W');
+    if (c[0] === n[0]) out.push('E');
+    if (c[2] === 0) out.push('N');
+    if (c[2] === n[2]) out.push('S');
+    if (c[1] === 0) out.push('floor');
+    if (c[1] === n[1]) out.push('ceil');
+    return out;
+  }
+  /** Is the cell buried in a wall / the floor / the ceiling void? */
+  concealed(c: V3) {
+    return this.surfacesOf(c).length > 0;
   }
 
   targetAt(c: V3) {
-    return this.targetCells.findIndex((t) => eq(t, c));
+    const i = this.targetCells.findIndex((t) => eq(t, c));
+    if (i >= 0 || !this.conceal.size) return i;
+    return this.level.targets.findIndex((t, k) => this.wallTargets[k] && eq(t.cell, c));
   }
 
   inBounds(c: V3) {
     const n = this.n;
-    return c[0] >= 1 && c[0] <= n[0] - 1 && c[1] >= 1 && c[1] <= n[1] - 1 && c[2] >= 1 && c[2] <= n[2] - 1;
+    for (let i = 0; i < 3; i++) if (c[i] < 0 || c[i] > n[i]) return false;
+    const surf = this.surfacesOf(c);
+    if (!surf.length) return true;
+    return surf.every((f) => this.conceal.has(f));
   }
 
-  /** Pipes must run against a wall or the ceiling (there is something to fix the brackets to). */
+  /** Pipes must run against a wall or the ceiling (there is something to fix the brackets to), or inside one. */
   supported(c: V3) {
     const n = this.n;
-    return c[0] === 1 || c[0] === n[0] - 1 || c[2] === 1 || c[2] === n[2] - 1 || c[1] === n[1] - 1;
+    return c[0] <= 1 || c[0] >= n[0] - 1 || c[2] <= 1 || c[2] >= n[2] - 1 || c[1] >= n[1] - 1 || c[1] === 0;
   }
 
   pointBlocked(p: V3) {
@@ -238,6 +280,7 @@ export interface Stats {
   elbows: number;
   tees: number;
   pressure: number; // bar at the active end
+  exposed: number; // metres of pipe left in the room (only scored where it could be buried)
   connected: boolean[]; // per target
   allConnected: boolean;
   openEnds: number;
@@ -257,7 +300,12 @@ export class PipeNet {
   }
 
   private mainBranch(): Branch {
-    return { pts: [this.world.inletWall, this.world.inletCell], parent: -1, target: -1 };
+    const w = this.world;
+    return { pts: w.inletStub ? [w.inletWall, w.inletCell] : [w.inletWall], parent: -1, target: -1 };
+  }
+  /** Index of the first segment the player laid (the main line's fixed inlet stub is not counted). */
+  private firstSeg(b: Branch) {
+    return b.parent < 0 && this.world.inletStub ? 1 : 0;
   }
 
   private snapshot() {
@@ -320,9 +368,23 @@ export class PipeNet {
 
   private lenOf(b: Branch) {
     let n = 0;
-    const from = b.parent < 0 ? 1 : 0;
-    for (let i = from; i < b.pts.length - 1; i++) n += manhattan(b.pts[i], b.pts[i + 1]);
+    for (let i = this.firstSeg(b); i < b.pts.length - 1; i++) n += manhattan(b.pts[i], b.pts[i + 1]);
     return n;
+  }
+  /** Cells of a branch left exposed in the room (each step counts where it lands). */
+  private exposedOf(b: Branch) {
+    let n = 0;
+    for (let i = this.firstSeg(b); i < b.pts.length - 1; i++) {
+      const d = dirOf(b.pts[i], b.pts[i + 1]);
+      for (let c = b.pts[i]; !eq(c, b.pts[i + 1]); ) {
+        c = add(c, d);
+        if (!this.world.concealed(c)) n++;
+      }
+    }
+    return n;
+  }
+  totalExposed() {
+    return this.branches.reduce((s, b) => s + this.exposedOf(b), 0);
   }
   private turnAt(b: Branch, i: number) {
     // is pts[i] an elbow? (needs a previous segment; the tee start of a child is not an elbow)
@@ -357,7 +419,7 @@ export class PipeNet {
     const countParts = (a: V3, z: V3, inclEnd: boolean) => {
       for (const p of this.parts) if (onSegment(p.cell, a, z) && (inclEnd || !eq(p.cell, z))) cnt[p.kind]++;
     };
-    const from = b.parent < 0 ? 1 : 0;
+    const from = this.firstSeg(b);
     for (let i = 0; i < b.pts.length - 1; i++) {
       const a = b.pts[i];
       const z = b.pts[i + 1];
@@ -394,7 +456,7 @@ export class PipeNet {
     const out: { cell: V3; branch: number; run: V3 }[] = [];
     this.branches.forEach((b, bi) => {
       for (let i = 0; i < b.pts.length - 1; i++) {
-        if (b.parent < 0 && i === 0) continue; // inlet stub
+        if (i < this.firstSeg(b)) continue; // inlet stub
         const d = dirOf(b.pts[i], b.pts[i + 1]);
         let c = add(b.pts[i], d);
         while (!eq(c, b.pts[i + 1])) {
@@ -483,6 +545,7 @@ export class PipeNet {
     return {
       length: this.totalLength() * GRID,
       elbows: this.totalElbows(),
+      exposed: this.totalExposed() * GRID,
       tees: this.branches.length - 1,
       pressure: this.pressureAt(this.active, this.end),
       connected,
@@ -499,7 +562,9 @@ export class PipeNet {
     if (b.target >= 0) return [];
     const ld = this.lastDirOf(b);
     let cands: V3[];
-    if (!ld) {
+    if (!ld && b.parent < 0) {
+      cands = DIRS; // main line leaving the inlet inside the wall
+    } else if (!ld) {
       const run = this.runDirAt(b.parent, b.pts[0]);
       cands = DIRS.filter((d) => run && dot(d, run) === 0);
     } else {
@@ -548,7 +613,7 @@ export class PipeNet {
     const b = this.branch;
     const nEnd = add(this.endOf(b), scale(d, steps));
     const ld = this.lastDirOf(b);
-    const canMerge = ld && eq(d, ld) && (b.parent >= 0 ? b.pts.length > 1 : b.pts.length > 2);
+    const canMerge = ld && eq(d, ld) && b.pts.length > this.firstSeg(b) + 1;
     if (canMerge) b.pts[b.pts.length - 1] = nEnd;
     else b.pts.push(nEnd);
     const ti = this.world.targetAt(nEnd);
@@ -658,9 +723,10 @@ interface Source {
 /**
  * Shortest valid route from the active end (or, if it is closed/empty, from any tee position)
  * to any unconnected target, respecting length/elbow budgets, pressure and drain rules.
- * Dijkstra over (cell, direction, elbowsUsed, drainRun); cost = total network length.
+ * Dijkstra over (cell, direction, elbowsUsed, drainRun); cost = total network length, plus
+ * EXPOSED_COST per exposed cell in levels where pipes could be buried.
  */
-export function solve(net: PipeNet, fromTees = false): Solution | null {
+export function solve(net: PipeNet, fromTees = false, exposedCost = EXPOSED_COST): Solution | null {
   const w = net.world;
   const lvl = w.level;
   const occ = net.occupied();
@@ -676,6 +742,9 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
   const ld = net.lastDirOf(b);
   if (!fromTees && b.target < 0 && ld) {
     sources.push({ cell: net.end, dir: DIRS.findIndex((d) => eq(d, ld)), up: net.upstream(net.active, net.end), parent: null, firstStep: false });
+  } else if (!fromTees && b.target < 0 && !ld && b.parent < 0) {
+    const up = net.upstream(0, b.pts[0]);
+    DIRS.forEach((_, di) => sources.push({ cell: b.pts[0], dir: di, up, parent: null, firstStep: true }));
   } else if (!fromTees && b.target < 0 && !ld) {
     const run = net.runDirAt(b.parent, b.pts[0]);
     const up = net.upstream(b.parent, b.pts[0]);
@@ -732,6 +801,9 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
     return [[x, y, z], d, e, r];
   };
   const dist = new Int32Array(size).fill(1 << 30);
+  const lenAt = new Int32Array(size); // network length (cells) along the best path to each state
+  // cost in half cells: 2 per cell, plus exposedCost where the cell is left in the room of a finished level
+  const stepCost = (c: V3) => 2 + (w.conceal.size && !w.concealed(c) ? exposedCost : 0);
   const prev = new Int32Array(size).fill(-1);
   const src = new Int16Array(size).fill(-1);
   const heap = new MinHeap();
@@ -744,20 +816,23 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
       if (!w.stepFree(s.cell, nc) || baseLen + 1 > maxLen) return;
       if (w.drain && DIRS[s.dir][1] > 0) return;
       const st = idx(nc, s.dir, baseElb, 0);
-      if (baseLen + 1 < dist[st]) {
-        dist[st] = baseLen + 1;
+      const c1 = 2 * baseLen + stepCost(nc);
+      if (c1 < dist[st]) {
+        dist[st] = c1;
+        lenAt[st] = baseLen + 1;
         src[st] = si;
-        heap.push(baseLen + 1, st);
+        heap.push(c1, st);
       }
     } else {
       const st = idx(s.cell, s.dir, Math.min(baseElb, maxE), Math.min(initRun, R - 1));
-      dist[st] = baseLen;
+      dist[st] = 2 * baseLen;
+      lenAt[st] = baseLen;
       src[st] = si;
-      heap.push(baseLen, st);
+      heap.push(2 * baseLen, st);
     }
   });
 
-  let best: { s: number; len: number; elb: number; p: number; t: number } | null = null;
+  let best: { s: number; cost: number; len: number; elb: number; p: number; t: number } | null = null;
   while (heap.size) {
     const [cost, s] = heap.pop();
     if (cost > dist[s]) continue;
@@ -769,14 +844,14 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
       const elb = e + (eq(DIRS[di], into) ? 0 : 1);
       if (elb > maxE) continue;
       const so = sources[src[s]];
-      const newLen = cost - baseLen;
+      const newLen = lenAt[s] - baseLen;
       const newElb = elb - baseElb;
       const p = pressureFor(w, (so.up.len + newLen) * GRID, so.up.elb + newElb, so.up.tees, c, assumedExtra(so.up));
       if (!w.drain && p < lvl.pressure.min) continue;
-      if (!best || cost < best.len || (cost === best.len && elb < best.elb)) best = { s, len: cost, elb, p, t: ti };
+      if (!best || cost < best.cost || (cost === best.cost && elb < best.elb)) best = { s, cost, len: lenAt[s], elb, p, t: ti };
       continue;
     }
-    if (best && cost > best.len) break;
+    if (best && cost > best.cost) break;
     for (let nd = 0; nd < 6; nd++) {
       const D = DIRS[nd];
       if (eq(D, neg(DIRS[di]))) continue;
@@ -785,16 +860,18 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
       if (ne > maxE) continue;
       const nr = isVertical(D) ? 0 : r + 1;
       if (nr >= R && w.drain) continue;
-      if (cost + 1 > maxLen) continue;
+      if (lenAt[s] + 1 > maxLen) continue;
       const nc = add(c, D);
       if (occ.has(key(nc)) && w.targetAt(nc) < 0) continue;
       if (!w.stepFree(c, nc)) continue;
       const ns = idx(nc, nd, ne, w.drain ? nr : 0);
-      if (cost + 1 < dist[ns]) {
-        dist[ns] = cost + 1;
+      const nCost = cost + stepCost(nc);
+      if (nCost < dist[ns]) {
+        dist[ns] = nCost;
+        lenAt[ns] = lenAt[s] + 1;
         prev[ns] = s;
         src[ns] = src[s];
-        heap.push(cost + 1, ns);
+        heap.push(nCost, ns);
       }
     }
   }
@@ -820,14 +897,14 @@ export function solve(net: PipeNet, fromTees = false): Solution | null {
 }
 
 /** Greedy full solution of a level (used for par / star rating and level checks). */
-export function solveLevel(world: World): { length: number; elbows: number; net: PipeNet } | null {
+export function solveLevel(world: World, exposedCost = EXPOSED_COST): { length: number; elbows: number; exposed: number; net: PipeNet } | null {
   const net = new PipeNet(world);
   for (let i = 0; i < world.level.targets.length; i++) {
-    const sol = solve(net, i > 0);
+    const sol = solve(net, i > 0, exposedCost);
     if (!sol) return null;
     net.apply(sol);
   }
-  return { length: net.totalLength() * GRID, elbows: net.totalElbows(), net };
+  return { length: net.totalLength() * GRID, elbows: net.totalElbows(), exposed: net.totalExposed() * GRID, net };
 }
 
 class MinHeap {
@@ -901,8 +978,8 @@ export function autoParts(net: PipeNet) {
 }
 
 /** Full verification: solved, parts placed, no problems, every tap has enough pressure. */
-export function verifyLevel(world: World) {
-  const sol = solveLevel(world);
+export function verifyLevel(world: World, exposedCost = EXPOSED_COST) {
+  const sol = solveLevel(world, exposedCost);
   if (!sol) return null;
   autoParts(sol.net);
   const st = sol.net.stats();

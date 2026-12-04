@@ -546,7 +546,7 @@
  {
   "id": 5,
   "name": "Nhà vệ sinh chung",
-  "brief": "Một đầu nước cấp cho ba thiết bị. Nhấp vào giữa một đoạn ống để chèn chạc T rồi kéo nhánh mới ra. Mỗi chạc làm tụt thêm áp lực ở nhánh rẽ.",
+  "brief": "Một đầu nước cấp cho ba thiết bị. Nhấn vào giữa một đoạn ống để chèn chạc T rồi kéo nhánh mới ra. Mỗi chạc làm tụt thêm áp lực ở nhánh rẽ.",
   "size": [
    6,
    2.75,
@@ -711,7 +711,7 @@
  {
   "id": 6,
   "name": "Phòng tắm gia đình",
-  "brief": "Cấp nước cho 1 thiết bị.",
+  "brief": "Cấp nước cho 1 thiết bị. Phòng đã hoàn thiện: hãy đi ống âm tường, âm sàn (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    5.75,
    3,
@@ -807,14 +807,22 @@
    "meter": false
   },
   "par": {
-   "length": 9.5,
-   "elbows": 5
-  }
+   "length": 8.5,
+   "elbows": 4,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "floor"
+  ]
  },
  {
   "id": 7,
   "name": "Bếp nhà hàng",
-  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng. Phòng đã hoàn thiện: hãy đi ống âm tường (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    6.25,
    3,
@@ -924,14 +932,21 @@
    "meter": false
   },
   "par": {
-   "length": 9.75,
-   "elbows": 6
-  }
+   "length": 10.75,
+   "elbows": 5,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E"
+  ]
  },
  {
   "id": 8,
   "name": "Khu giặt là",
-  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng. Phòng đã hoàn thiện: hãy đi ống âm tường (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    5.25,
    3,
@@ -1041,14 +1056,21 @@
    "meter": false
   },
   "par": {
-   "length": 9,
-   "elbows": 6
-  }
+   "length": 9.5,
+   "elbows": 5,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E"
+  ]
  },
  {
   "id": 9,
   "name": "Vệ sinh văn phòng",
-  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "brief": "Cấp nước cho 1 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng. Phòng đã hoàn thiện: hãy đi ống âm tường, trên trần giả (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    5.5,
    3,
@@ -1174,9 +1196,17 @@
    "meter": false
   },
   "par": {
-   "length": 9.5,
-   "elbows": 5
-  }
+   "length": 10.5,
+   "elbows": 4,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "ceil"
+  ]
  },
  {
   "id": 10,
@@ -1321,7 +1351,7 @@
  {
   "id": 11,
   "name": "Phòng thay đồ",
-  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng.",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng. Phòng đã hoàn thiện: hãy đi ống âm tường, âm sàn (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    6.75,
    2.75,
@@ -1477,9 +1507,17 @@
    "meter": false
   },
   "par": {
-   "length": 14,
-   "elbows": 10
-  }
+   "length": 13,
+   "elbows": 7,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "floor"
+  ]
  },
  {
   "id": 12,
@@ -1853,7 +1891,7 @@
  {
   "id": 14,
   "name": "Dãy nhà trọ",
-  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "brief": "Cấp nước cho 2 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính. Phòng đã hoàn thiện: hãy đi ống âm tường (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    7,
    3.25,
@@ -2025,9 +2063,16 @@
    "meter": true
   },
   "par": {
-   "length": 17.75,
-   "elbows": 9
-  }
+   "length": 19.25,
+   "elbows": 9,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E"
+  ]
  },
  {
   "id": 15,
@@ -2203,7 +2248,7 @@
  {
   "id": 16,
   "name": "Phòng rửa bệnh viện",
-  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính. Phòng đã hoàn thiện: hãy đi ống âm tường, trên trần giả (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    7.75,
    3,
@@ -2392,9 +2437,17 @@
    "meter": true
   },
   "par": {
-   "length": 19,
-   "elbows": 13
-  }
+   "length": 19.75,
+   "elbows": 11,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "ceil"
+  ]
  },
  {
   "id": 17,
@@ -2647,7 +2700,7 @@
  {
   "id": 18,
   "name": "Khu vệ sinh trường học",
-  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T. Phòng đã hoàn thiện: hãy đi ống âm tường, âm sàn (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    7.25,
    3,
@@ -2877,14 +2930,22 @@
    "meter": true
   },
   "par": {
-   "length": 18.5,
-   "elbows": 16
-  }
+   "length": 19.25,
+   "elbows": 13,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "floor"
+  ]
  },
  {
   "id": 19,
   "name": "Phòng thí nghiệm",
-  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "brief": "Cấp nước cho 3 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính. Phòng đã hoàn thiện: hãy đi ống âm tường, trên trần giả (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    9,
    3,
@@ -3155,9 +3216,17 @@
    "meter": true
   },
   "par": {
-   "length": 27.5,
-   "elbows": 13
-  }
+   "length": 29.75,
+   "elbows": 12,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "ceil"
+  ]
  },
  {
   "id": 20,
@@ -3348,7 +3417,7 @@
  {
   "id": 21,
   "name": "Bếp ăn công nghiệp",
-  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T.",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T. Phòng đã hoàn thiện: hãy đi ống âm tường (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    8.75,
    3.25,
@@ -3623,14 +3692,21 @@
    "meter": true
   },
   "par": {
-   "length": 25.25,
-   "elbows": 16
-  }
+   "length": 25.75,
+   "elbows": 13,
+   "exposed": 1.25
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E"
+  ]
  },
  {
   "id": 22,
   "name": "Spa & xông hơi",
-  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính. Phòng đã hoàn thiện: hãy đi ống âm tường, âm sàn, trên trần giả (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    9.5,
    2.75,
@@ -3909,9 +3985,18 @@
    "meter": true
   },
   "par": {
-   "length": 27.75,
-   "elbows": 17
-  }
+   "length": 27.25,
+   "elbows": 14,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "floor",
+   "ceil"
+  ]
  },
  {
   "id": 23,
@@ -4237,7 +4322,7 @@
  {
   "id": 24,
   "name": "Nhà hàng hải sản",
-  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính.",
+  "brief": "Cấp nước cho 4 thiết bị. Yêu cầu: mỗi nhánh tới vòi phải có van khóa riêng; lắp đồng hồ nước trên đường chính, trước mọi chạc T; áp lực đầu vào yếu — lắp bơm tăng áp trên đường chính. Phòng đã hoàn thiện: hãy đi ống âm tường, trên trần giả (kéo mũi tên vào bề mặt). Ống lộ ra ngoài làm mất thẩm mỹ và bị trừ sao.",
   "size": [
    10.5,
    3,
@@ -4574,8 +4659,16 @@
    "meter": true
   },
   "par": {
-   "length": 28.5,
-   "elbows": 18
-  }
+   "length": 31.25,
+   "elbows": 17,
+   "exposed": 0
+  },
+  "conceal": [
+   "N",
+   "S",
+   "W",
+   "E",
+   "ceil"
+  ]
  }
 ]

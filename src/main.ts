@@ -16,9 +16,8 @@ import { btn, icon } from './icons';
 import { isMuted, sfx, toggleMute } from './audio';
 import { LEVELS, SANDBOX } from './campaign';
 import {
-  BIB_TAPS,
-  GRID, PART_NAMES, PipeNet, World, autoParts, dirOf, partsAllowed, solve,
-  type LevelDef, type PartKind, type V3,
+  BIB_TAPS, GRID, PART_NAMES, PIPE_R, PipeNet, World, autoParts, dirOf, eq, partsAllowed, solve,
+  type LevelDef, type PartKind, type Surface, type V3,
 } from './logic';
 import { FINISHES, M, setPipeFinish, type PipeFinish } from './materials';
 import { buildPart, buildPipe, buildTee, disposeDeep, disposeGroup } from './pipeMesh';
@@ -299,6 +298,7 @@ function renderMenu() {
       l.require?.valves ? `<i title="Van khóa">${icon('valve')}</i>` : '',
       l.require?.meter ? `<i title="Đồng hồ">${icon('meter')}</i>` : '',
       partsAllowed(l, 'pump') ? `<i title="Bơm">${icon('pump')}</i>` : '',
+      l.conceal && !l.sandbox ? `<i title="Đi ống âm">${icon('wall')}</i>` : '',
     ].join('');
     return `<button class="mlvl ${locked ? 'locked' : ''} ${game?.levelIndex === i ? 'active' : ''}" data-i="${i}">
       <span class="num">${locked ? icon('lock') : l.id}</span><span class="nm">${l.name}</span>
@@ -314,8 +314,96 @@ function openMenu() {
   $('menu').classList.remove('hidden');
 }
 
-/** Pipe points from a branch's last cell to its target: into the wall / stack port, or none for a bracket-mounted bib tap. */
-const targetTail = (ti: number): THREE.Vector3[] => (BIB_TAPS.has(game.level.targets[ti].fixture) ? [] : [v3(game.level.targets[ti].cell)]);
+/** How far behind a surface a buried pipe's centre lies (the chase / screed depth). */
+const BURY = 0.07;
+/** World position of a pipe through cell c: cells on a wall / floor / ceiling plane sit behind that surface. */
+function cellPos(c: V3) {
+  const p = v3(c);
+  const n = game.world.n;
+  if (c[0] === 0) p.x -= BURY;
+  if (c[0] === n[0]) p.x += BURY;
+  if (c[1] === 0) p.y -= BURY;
+  if (c[1] === n[1]) p.y += BURY;
+  if (c[2] === 0) p.z -= BURY;
+  if (c[2] === n[2]) p.z += BURY;
+  return p;
+}
+
+/**
+ * Pipe points from a branch's last cell to its target: into the wall / stack port; none when the
+ * pipe already ends at the wall port (arrived inside the wall) or in a bracket-mounted bib tap's hub.
+ */
+function targetTail(ti: number, end: V3): THREE.Vector3[] {
+  const t = game.level.targets[ti];
+  return eq(end, t.cell) || BIB_TAPS.has(t.fixture) ? [] : [cellPos(t.cell)];
+}
+
+const SURF_AXIS: Record<Surface, [number, 'min' | 'max']> = {
+  W: [0, 'min'], E: [0, 'max'], floor: [1, 'min'], ceil: [1, 'max'], N: [2, 'min'], S: [2, 'max'],
+};
+/** Wall face rendering a surface (the dollhouse hides some walls); floor/ceiling: null. */
+const faceOf = (f: Surface) => (f === 'floor' || f === 'ceil' ? null : game.room.walls['NSWE'.indexOf(f)]);
+const chaseMat = new THREE.MeshStandardMaterial({ color: 0xaaa69c, roughness: 0.97 }); // fresh plaster over a wall chase
+const screedMat = new THREE.MeshStandardMaterial({ color: 0x6f6b64, roughness: 0.85 }); // patched screed over a floor run
+const CHASE_W = 0.14;
+const roseGeo = new THREE.TorusGeometry(PIPE_R + 0.012, 0.01, 8, 28);
+const hatchGeo = new THREE.BoxGeometry(0.3, 0.3, 0.008);
+const hatchMat = new THREE.MeshStandardMaterial({ color: 0xd9d9d2, metalness: 0.3, roughness: 0.5 });
+
+/** Surface plane point and inward normal of surface f at the grid position of cell c. */
+function onSurface(f: Surface, c: V3) {
+  const [axis, side] = SURF_AXIS[f];
+  const p = v3(c);
+  const nrm = new THREE.Vector3();
+  nrm.setComponent(axis, side === 'min' ? 1 : -1);
+  return { p, nrm, axis };
+}
+
+/**
+ * Visible traces of buried pipe: a strip of fresh plaster / screed over every buried run, a cover rose
+ * where an exposed pipe enters a surface. Strips on walls are tagged so they hide with their wall.
+ */
+function buildChases(g: THREE.Group, pts: V3[], skip: (c: V3) => boolean) {
+  const w = game.world;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    const axis = a[0] !== b[0] ? 0 : a[1] !== b[1] ? 1 : 2;
+    const fa = w.surfacesOf(a);
+    const fb = w.surfacesOf(b);
+    if (fa.length && fb.length) {
+      for (const f of fa.filter((x) => fb.includes(x) && SURF_AXIS[x][0] !== axis)) {
+        if (f === 'ceil') continue; // above a false ceiling: nothing to see from below
+        const { p, nrm } = onSurface(f, a);
+        const q = onSurface(f, b).p;
+        const len = p.distanceTo(q) + CHASE_W;
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(CHASE_W, len, 0.002), f === 'floor' ? screedMat : chaseMat);
+        strip.position.copy(p).add(q).multiplyScalar(0.5).addScaledVector(nrm, 0.003);
+        // along an edge of the room the strip would be half inside the other surface: slide it out
+        for (const o of fa.filter((x) => x !== f && fb.includes(x) && SURF_AXIS[x][0] !== axis)) strip.position.addScaledVector(onSurface(o, a).nrm, CHASE_W / 2 + 0.02);
+        // local +Y along the run, +Z out of the surface
+        const along = q.clone().sub(p).normalize();
+        const x = new THREE.Vector3().crossVectors(along, nrm);
+        strip.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, along, nrm));
+        strip.receiveShadow = true;
+        strip.userData.face = f;
+        g.add(strip);
+      }
+    } else if (fa.length !== fb.length) {
+      // an exposed pipe going into a surface: cover rose on the surface
+      const c = fa.length ? a : b;
+      if (skip(c)) continue;
+      const f = (fa.length ? fa : fb).find((x) => SURF_AXIS[x][0] === axis);
+      if (!f) continue;
+      const { p, nrm } = onSurface(f, c);
+      const rose = new THREE.Mesh(roseGeo, M.pvcFitting);
+      rose.position.copy(p).addScaledVector(nrm, 0.006);
+      rose.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nrm);
+      rose.userData.face = f;
+      g.add(rose);
+    }
+  }
+}
 
 const endCapGeo = new THREE.CylinderGeometry(0.039, 0.039, 0.035, 24);
 const endCapActive = new THREE.MeshStandardMaterial({ color: 0xffd84d, emissive: 0x6a5200, roughness: 0.4 });
@@ -340,13 +428,19 @@ function rebuild() {
   const g = new THREE.Group();
   const net = game.net;
   const bounds = { size: new THREE.Vector3(...game.level.size) };
+  const w = game.world;
+  // the inlet and the fixture ports have fittings of their own
+  const ports = [w.inletWall, ...game.level.targets.map((t) => t.cell)];
+  const isPort = (c: V3) => ports.some((p) => eq(p, c));
   net.branches.forEach((b, bi) => {
-    const pts = b.pts.map(v3);
-    if (b.target >= 0) pts.push(...targetTail(b.target));
-    if (pts.length >= 2) g.add(buildPipe(pts, bounds));
+    const pts = b.pts.map(cellPos);
+    if (b.target >= 0) pts.push(...targetTail(b.target, net.endOf(b)));
+    const buried = b.pts.map((c, i) => i < b.pts.length - 1 && w.concealed(c) && w.concealed(b.pts[i + 1]));
+    if (pts.length >= 2) g.add(buildPipe(pts, bounds, buried));
+    if (w.conceal.size) buildChases(g, b.pts, isPort);
     if (b.parent >= 0 && b.pts.length >= 2) {
       const run = net.runDirAt(b.parent, b.pts[0]);
-      if (run) g.add(buildTee(v3(b.pts[0]), vec(run), vec(dirOf(b.pts[0], b.pts[1]))));
+      if (run) g.add(buildTee(cellPos(b.pts[0]), vec(run), vec(dirOf(b.pts[0], b.pts[1]))));
     }
     if (b.target < 0 && b.pts.length >= 2) {
       const cap = new THREE.Mesh(endCapGeo, bi === net.active ? endCapActive : M.pvcFitting);
@@ -362,9 +456,30 @@ function rebuild() {
   for (const p of net.parts) {
     const s = straight.find((x) => x.cell.every((v, i) => v === p.cell[i]));
     if (!s) continue;
-    const part = buildPart(p.kind, v3(p.cell), vec(s.run), awayFromWall(p.cell, s.run));
+    const out = awayFromWall(p.cell, s.run);
+    const part = buildPart(p.kind, cellPos(p.cell), vec(s.run), out);
     g.add(part);
+    // a part buried in a wall / the floor is reached through an access hatch
+    for (const f of w.surfacesOf(p.cell)) {
+      if (f === 'ceil') continue;
+      const { p: at, nrm } = onSurface(f, p.cell);
+      const hatch = new THREE.Mesh(hatchGeo, hatchMat);
+      hatch.position.copy(at).addScaledVector(nrm, 0.005);
+      hatch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), nrm);
+      hatch.userData.face = f;
+      hatch.receiveShadow = true;
+      g.add(hatch);
+    }
   }
+  // bib taps: on a bracket when the pipe arrives exposed, in a wall outlet when it arrives inside the wall
+  game.room.fixtures.forEach((fx, ti) => {
+    if (!fx.bib) return;
+    const b = net.branches.find((x) => x.target === ti);
+    const inWall = b ? eq(net.endOf(b), game.level.targets[ti].cell) : w.wallTargets[ti];
+    fx.bib.wall.visible = inWall;
+    fx.bib.hub.visible = !inWall;
+    fx.spout = inWall ? fx.bib.spoutWall : fx.bib.spoutHub;
+  });
   game.pipe = g;
   game.root.add(g);
   clearHint();
@@ -417,6 +532,15 @@ function updateStats() {
   const reqs: string[] = [];
   if (lvl.require?.valves) reqs.push(`<div class="${probs.some((p) => p.includes('van khóa')) ? '' : 'ok'}">${icon('valve')}<span>Van khóa riêng cho từng vòi</span><span class="short">Van riêng</span></div>`);
   if (lvl.require?.meter) reqs.push(`<div class="${probs.some((p) => p.includes('đồng hồ')) ? '' : 'ok'}">${icon('meter')}<span>Đồng hồ nước trên đường chính</span><span class="short">Đồng hồ</span></div>`);
+  if (lvl.conceal && !sandbox) {
+    // aesthetics: pipe left in the room of a finished level costs stars
+    const goal = lvl.par?.exposed ?? 0;
+    const ok = s.exposed <= goal + 1e-6;
+    reqs.push(
+      `<div class="${ok ? 'ok' : ''}" title="Ống lộ ra ngoài phòng (mục tiêu 3 sao ≤ ${goal.toFixed(2)} m)">${icon('wall')}` +
+        `<span>Ống lộ ${s.exposed.toFixed(2)} m · mục tiêu ≤ ${goal.toFixed(2)} m</span><span class="short">Lộ ${s.exposed.toFixed(2)} m</span></div>`,
+    );
+  }
   $('reqs').innerHTML = reqs.join('');
   $('btn-water').classList.toggle('ready', probs.length === 0);
 }
@@ -755,11 +879,12 @@ function showHint() {
     const p = net.problems();
     return toast(p.length ? p[0] : 'Đã nối hết các vòi. Mở nước thôi!');
   }
-  const sol = solve(net, net.branch.target >= 0);
+  // prefer a buried route; if that greedy route runs out of budget, prefer it less
+  const sol = [2, 1, 0].map((k) => solve(net, net.branch.target >= 0, k)).find(Boolean) ?? null;
   clearHint();
   if (!sol) return toast('Không còn đường hợp lệ từ vị trí này — hãy hoàn tác vài bước.', 'warn');
-  const pts = sol.pts.map(v3);
-  pts.push(...targetTail(sol.target));
+  const pts = sol.pts.map(cellPos);
+  pts.push(...targetTail(sol.target, sol.pts[sol.pts.length - 1]));
   const geo = new THREE.BufferGeometry().setFromPoints(pts);
   const line = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: 0xffd84d, dashSize: 0.12, gapSize: 0.08, depthTest: false, transparent: true }));
   line.computeLineDistances();
@@ -815,8 +940,8 @@ function openWater() {
       start = starts[b.parent] + along / speed;
     }
     starts[bi] = start;
-    const pts = b.pts.map(v3);
-    if (b.target >= 0) pts.push(...targetTail(b.target));
+    const pts = b.pts.map(cellPos);
+    if (b.target >= 0) pts.push(...targetTail(b.target, net.endOf(b)));
     const fill = new WaterFill(pts);
     game.root.add(fill.mesh);
     game.flows.push({ fill, start, bi, done: false });
@@ -868,8 +993,10 @@ function finishLevel() {
   if (ok && !lvl.sandbox) {
     stars = 1;
     if (lvl.par) {
-      if (s.length <= lvl.par.length * 1.15 + 1e-6) stars = 2;
-      if (s.length <= lvl.par.length + 1e-6 && s.elbows <= lvl.par.elbows) stars = 3;
+      // finished rooms also score how much pipe was left exposed
+      const exp = lvl.conceal ? (lvl.par.exposed ?? 0) : Infinity;
+      if (s.length <= lvl.par.length * 1.15 + 1e-6 && s.exposed <= exp + 1 + 1e-6) stars = 2;
+      if (s.length <= lvl.par.length + 1e-6 && s.elbows <= lvl.par.elbows && s.exposed <= exp + 1e-6) stars = 3;
     }
     progress[lvl.id] = Math.max(progress[lvl.id] || 0, stars);
     localStorage.setItem('pipemaster.stars', JSON.stringify(progress));
@@ -880,10 +1007,11 @@ function finishLevel() {
   $('m-title').textContent = ok ? (drain ? 'Thoát nước thông suốt!' : 'Nước chảy rồi!') : 'Áp lực quá yếu';
   $('modal').querySelector('.card')!.classList.toggle('fail', !ok);
   $('m-stars').innerHTML = ok && !lvl.sandbox ? [0, 1, 2].map((i) => `<span class="${i < stars ? 'on' : ''}" style="--d:${i * 0.18}s">${icon('star')}</span>`).join('') : '';
-  const parTxt = lvl.par ? `Mục tiêu 3 sao: ≤ ${lvl.par.length.toFixed(2)} m và ≤ ${lvl.par.elbows} co.` : '';
+  const parExp = lvl.conceal ? ` và ≤ ${(lvl.par?.exposed ?? 0).toFixed(2)} m ống lộ` : '';
+  const parTxt = lvl.par ? `Mục tiêu 3 sao: ≤ ${lvl.par.length.toFixed(2)} m, ≤ ${lvl.par.elbows} co${parExp}.` : '';
   const nParts = s.tees + game.net.parts.length;
   $('m-body').innerHTML = ok
-    ? `Ống: <b>${s.length.toFixed(2)} m</b> · Co nối: <b>${s.elbows}</b>${nParts ? ` · Linh kiện: <b>${nParts}</b>` : ''}<br/><small>${parTxt}</small>`
+    ? `Ống: <b>${s.length.toFixed(2)} m</b>${lvl.conceal ? ` (lộ <b>${s.exposed.toFixed(2)} m</b>)` : ''} · Co nối: <b>${s.elbows}</b>${nParts ? ` · Linh kiện: <b>${nParts}</b>` : ''}<br/><small>${parTxt}</small>`
     : `Vòi ${game.weakTaps.map((i) => `<b>${lvl.targets[i].label ?? i + 1}</b>`).join(', ')} không đủ áp lực (cần ≥ ${lvl.pressure.min} bar).<br/>Rút ngắn ống, bớt co nối/chạc T, tránh leo cao${partsAllowed(lvl, 'pump') ? ' hoặc lắp bơm tăng áp trên đường chính' : ''}.`;
   const hasNext = ok && game.levelIndex >= 0 && game.levelIndex < LEVELS.length - 1;
   ($('m-next') as HTMLButtonElement).style.display = hasNext ? '' : 'none';
@@ -1043,6 +1171,10 @@ function frame() {
     for (const a of w.attached) a.visible = vis;
   }
   game.room.ceiling.group.visible = camera.position.y < game.level.size[1];
+  for (const o of game.pipe.children) {
+    const f = o.userData.face as Surface | undefined;
+    if (f) o.visible = faceOf(f)?.group.visible ?? true;
+  }
 
   if (gizmo.visible) gizmo.scale.setScalar(THREE.MathUtils.clamp(camera.position.distanceTo(gizmo.position) * (TOUCH ? 0.21 : 0.15), 0.35, 3));
   if (hoverRing.visible) hoverRing.scale.setScalar(THREE.MathUtils.clamp(camera.position.distanceTo(hoverRing.position) * 0.15, 0.8, 2));
@@ -1073,9 +1205,9 @@ function frame() {
 // debug/test hook (dev only)
 if (import.meta.env.DEV) {
   (window as unknown as Record<string, unknown>).__pm = {
-    solveAll() {
+    solveAll(k?: number) {
       for (let i = 0; i < 8; i++) {
-        const sol = solve(game.net, game.net.branch.target >= 0);
+        const sol = solve(game.net, game.net.branch.target >= 0, k);
         if (!sol) break;
         game.net.apply(sol);
       }
@@ -1105,8 +1237,14 @@ if (import.meta.env.DEV) {
       rebuild();
       return ok;
     },
-    branches: () => game.net.branches.map((b) => ({ parent: b.parent, target: b.target, n: b.pts.length })),
+    branches: () => game.net.branches.map((b) => ({ parent: b.parent, target: b.target, n: b.pts.length, pts: b.pts.map((p) => p.join(",")).join(" ") })),
     tapInfo: (i: number) => ({ c: v3(game.level.targets[i].cell).toArray(), n: game.level.targets[i].normal }),
+    extend(d: V3, steps: number) {
+      const ok = game.net.extend(d, steps);
+      rebuild();
+      return ok;
+    },
+    dirs: () => game.net.allowedDirs(),
     problems: () => game.net.problems(),
     stats: () => game.net.stats(),
     openWater,
